@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: python-coincap-container
-        image: python-coincap:latest
+        image: matow648/python-coincap:latest
         env:
         - name: DB_HOST
           value: "Crypto-db"

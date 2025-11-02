@@ -29,9 +29,24 @@ spec:
 
         - name: DB_USER
           value: "admin"
+        
 
         - name: DB_PASSWORD
           valueFrom:
             secretKeyRef:
               name: crypto-db-secret
               key: password
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: serveur-api-crypto-service
+spec:
+  selector:
+    app: serveur-api-crypto
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080
+  type: ClusterIP

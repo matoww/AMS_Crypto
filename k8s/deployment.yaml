@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: serveur-api-crypto-deployment
+  labels:
+    app: serveur-api-crypto
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: serveur-api-crypto
+  template:
+    metadata:
+      labels:
+        app: serveur-api-crypto
+    spec:
+      containers:
+      - name: serveur-api-crypto-container
+        image: matow648/serveur-api-crypto:latest
+        env:
+        - name: DB_HOST
+          value: "Crypto-db"
+
+        - name: DB_PORT
+          value: "5432"
+
+        - name: DB_NAME
+          value: "Crypto"
+
+        - name: DB_USER
+          value: "admin"
+
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: crypto-db-secret
+              key: password

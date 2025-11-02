@@ -40,4 +40,4 @@ spec:
           valueFrom:
             secretKeyRef:
               name: coincap-api-key
-              key: coincap-api-key
+              key: password

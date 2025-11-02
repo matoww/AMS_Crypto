@@ -19,15 +19,25 @@ spec:
         image: python-coincap:latest
         env:
         - name: DB_HOST
-          value: "Crypto-db"       # nom du service de ta base
+          value: "Crypto-db"
+
         - name: DB_PORT
           value: "5432"
+
         - name: DB_NAME
           value: "Crypto"
+
         - name: DB_USER
           value: "admin"
+
         - name: DB_PASSWORD
           valueFrom:
             secretKeyRef:
               name: coincap-db-secret
               key: password
+              
+        - name: API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: coincap-api-key
+              key: coincap-api-key

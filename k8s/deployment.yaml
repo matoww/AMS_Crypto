@@ -33,7 +33,7 @@ spec:
         - name: DB_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: coincap-db-secret
+              name: crypto-db-secret
               key: password
               
         - name: API_KEY

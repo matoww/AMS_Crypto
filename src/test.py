@@ -1,7 +1,9 @@
 import requests
+import os
 
+api_key = os.getenv("API_KEY")
 url = "https://rest.coincap.io/v3/assets/bitcoin"
-response = requests.get(url)
+response = requests.get(url, headers={"Authorization": f"Bearer {api_key}"})
 
 # Vérifie le code de statut
 if response.status_code == 200:

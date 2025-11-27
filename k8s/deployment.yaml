@@ -18,10 +18,11 @@ spec:
         metadata:
           labels:
             app: python-coincap 
-        spec: 
+        spec:
+          restartPolicy: Never 
           containers:
           - name: python-coincap-container
-            image: matow648/python-coincap:latest # Assurez-vous que l'image est bien taguée et disponible
+            image: matow648/python-coincap:latest 
             env:
             - name: DB_HOST
               value: "Crypto-db"

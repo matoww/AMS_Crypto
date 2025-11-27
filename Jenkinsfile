@@ -11,16 +11,20 @@ pipeline {
     stages {
 
         stage('Run Unit Tests') {
-            steps {
-                withMaven(maven: 'M3') {
-                    sh 'mvn clean test' 
+            dir('serveur') {
+                steps {
+                    withMaven(maven: 'M3') {
+                        sh 'mvn clean test' 
+                    }
                 }
             }
         }
 
         stage('Build Docker Image') {
-            steps {
-                sh 'docker build -t $REGISTRY/$IMAGE_NAME:latest .'
+            dir('serveur') {
+                steps {
+                    sh 'docker build -t $REGISTRY/$IMAGE_NAME:latest .'
+                }
             }
         }
 

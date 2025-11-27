@@ -6,7 +6,16 @@ pipeline {
         IMAGE_NAME = "serveur-api-crypto"          
     }
 
+    
+
     stages {
+
+        stage('Run Unit Tests') {
+            steps {
+                sh './mvnw clean test'
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
                 sh 'docker build -t $REGISTRY/$IMAGE_NAME:latest .'

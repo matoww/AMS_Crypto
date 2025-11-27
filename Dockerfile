@@ -2,8 +2,8 @@ FROM eclipse-temurin:21-jdk-alpine-3.22
 
 WORKDIR /app
 
-COPY target/app.jar app.jar
+COPY target/serveur-0.0.1-SNAPSHOT.jar app.jar
 
-EXPOSE 8080
+EXPOSE 8081
 
 ENTRYPOINT ["java","-jar","app.jar"]

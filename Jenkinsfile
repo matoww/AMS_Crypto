@@ -12,7 +12,9 @@ pipeline {
 
         stage('Run Unit Tests') {
             steps {
-                sh 'mvn clean test'
+                withMaven(maven: 'M3') {
+                    sh 'mvn clean test' 
+                }
             }
         }
 

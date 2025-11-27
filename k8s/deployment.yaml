@@ -1,43 +1,43 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: batch/v1 
+kind: CronJob          
 metadata:
-  name: python-coincap-deployment
+  name: python-coincap-cronjob 
   labels:
     app: python-coincap
 spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: python-coincap
-  template:
-    metadata:
-      labels:
-        app: python-coincap
+  
+  schedule: "*/15 * * * *"
+  
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  
+ 
+  jobTemplate:
     spec:
-      containers:
-      - name: python-coincap-container
-        image: matow648/python-coincap:latest
-        env:
-        - name: DB_HOST
-          value: "Crypto-db"
-
-        - name: DB_PORT
-          value: "5432"
-
-        - name: DB_NAME
-          value: "Crypto"
-
-        - name: DB_USER
-          value: "admin"
-
-        - name: DB_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: crypto-db-secret
-              key: password
-              
-        - name: API_KEY
-          valueFrom:
-            secretKeyRef:
-              name: coincap-api-key
-              key: password
+      template:
+        metadata:
+          labels:
+            app: python-coincap 
+        spec: 
+          containers:
+          - name: python-coincap-container
+            image: matow648/python-coincap:latest # Assurez-vous que l'image est bien taguée et disponible
+            env:
+            - name: DB_HOST
+              value: "Crypto-db"
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: "Crypto"
+            - name: DB_USER
+              value: "admin"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: crypto-db-secret
+                  key: password
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: coincap-api-key
+                  key: password

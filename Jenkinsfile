@@ -12,7 +12,7 @@ pipeline {
 
         stage('Run Unit Tests') {
             steps {
-                sh './mvnw clean test'
+                sh 'mvn clean test'
             }
         }
 

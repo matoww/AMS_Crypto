@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sonarqube
+  labels:
+    app: sonarqube
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sonarqube
+  template:
+    metadata:
+      labels:
+        app: sonarqube
+    spec:
+      containers:
+      - name: sonarqube
+        image: sonarqube:10.5-community
+        ports:
+        - containerPort: 9000
+        env:
+        - name: SONAR_JDBC_URL
+          value: jdbc:postgresql://sonarqube-db:5432/Sonarqube
+        - name: SONAR_JDBC_USERNAME
+          value: admin
+        - name: SONAR_JDBC_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: sonarqube-bdd-secret
+              key: password
+        - name: SONARQUBE_WEB_ADMIN_LOGIN
+          value: "admin"
+        - name: SONARQUBE_WEB_ADMIN_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: sonarqube-web-secret
+              key: password
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sonarqube-service
+spec:
+  selector:
+    app: sonarqube
+  type: NodePort
+  ports:
+    - protocol: TCP
+      port: 9000
+      targetPort: 9000
+      nodePort: 32000

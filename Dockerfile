@@ -1,4 +1,0 @@
-FROM postgres:16
-
-ENV POSTGRES_DB=Crypto
-ENV POSTGRES_USER=admin

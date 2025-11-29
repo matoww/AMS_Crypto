@@ -2,7 +2,8 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "matow648/vue-crypto"
+        REGISTRY = "docker.io/matow648"
+        IMAGE_NAME = "vue-crypto"
         IMAGE_TAG = "latest"
     }
     tools {

@@ -12,9 +12,12 @@ pipeline {
 
         stage('Run Unit Tests') {
             steps {
-                dir('serveur') {
-                    withMaven(maven: 'M3') {
-                        sh 'mvn clean test' 
+                //utilisation d'un docker pour les tests afin de s'assurer de la bonne connexion à la BDD de test
+                docker.image('maven:3-openjdk-17').withRun('-v /var/run/docker.sock:/var/run/docker.sock') {
+                    dir('serveur') {
+                        withMaven(maven: 'M3') {
+                            sh 'mvn clean test' 
+                        }                        
                     }
                 }
             }

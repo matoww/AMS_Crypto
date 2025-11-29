@@ -3,7 +3,8 @@ pipeline {
 
     environment {
         REGISTRY = "docker.io/matow648"
-        IMAGE_NAME = "serveur-api-crypto"          
+        IMAGE_NAME = "serveur-api-crypto"
+        TESTCONTAINERS_RYUK_DISABLED = 'true'          
     }
 
     

@@ -30,7 +30,7 @@ pipeline {
 
         stage('Deploy to Kubernetes') {
             steps {
-                sh 'kubectl apply -f vue-frontend-deployment.yaml'
+                sh 'kubectl apply -f deployment.yaml'
             }
         }
     }

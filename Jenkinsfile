@@ -5,6 +5,9 @@ pipeline {
         IMAGE_NAME = "matow648/vue-crypto"
         IMAGE_TAG = "latest"
     }
+    tools {
+        nodejs 'NodeJs25' 
+    }
 
     stages {
         stage('Build') {

@@ -23,9 +23,10 @@ public abstract class BddContainerTest {
     static void setDatasourceProperties(DynamicPropertyRegistry registry) {
         // Ces propriétés sont utilisées par Spring Data/JPA
         registry.add("spring.datasource.url",
-        () -> String.format("jdbc:postgresql://%s:%d/testdb",
-                postgresContainer.getHost(),
-                postgresContainer.getMappedPort(5432)));
+        () -> String.format(
+            "jdbc:postgresql://host.docker.internal:%d/testdb",
+            postgresContainer.getMappedPort(5432)
+        ));
         registry.add("spring.datasource.username", postgresContainer::getUsername);
         registry.add("spring.datasource.password", postgresContainer::getPassword);
     }

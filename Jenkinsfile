@@ -20,6 +20,16 @@ pipeline {
                 }
             }
         }
+        stage('Build JAR') {
+            steps {
+                dir('serveur') {
+                    withMaven(maven: 'M3') {
+                        // Génération du JAR Spring Boot
+                        sh 'mvn clean package -DskipTests'
+                    }
+                }
+            }
+        }
 
         stage('Build Docker Image') {
             steps {

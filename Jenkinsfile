@@ -17,7 +17,7 @@ pipeline {
         stage('Docker Build & Push') {
             steps {
                 script {
-                    docker.build("${IMAGE_NAME}:${IMAGE_TAG}").push()
+                    sh 'docker build -t $REGISTRY/$IMAGE_NAME:latest .'
                 }
             }
         }

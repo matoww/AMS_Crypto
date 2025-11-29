@@ -14,7 +14,7 @@ pipeline {
             steps {
                 //utilisation d'un docker pour les tests afin de s'assurer de la bonne connexion à la BDD de test
                 script {
-                    docker.image('maven:3-openjdk-21').inside('-v /var/run/docker.sock:/var/run/docker.sock') {
+                    docker.image('maven:3-eclipse-temurin-21').inside('-v /var/run/docker.sock:/var/run/docker.sock') {
                         dir('serveur') {
                             sh 'mvn test'
                         }

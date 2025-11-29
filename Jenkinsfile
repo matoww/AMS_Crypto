@@ -30,7 +30,9 @@ pipeline {
 
         stage('Deploy to Kubernetes') {
             steps {
-                sh 'kubectl apply -f deployment.yaml'
+                dir('k8s') {
+                    sh 'kubectl apply -f deployment.yaml'
+                }
             }
         }
     }

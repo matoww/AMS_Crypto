@@ -14,7 +14,9 @@ public abstract class BddContainerTest {
     public static PostgreSQLContainer<?> postgresContainer = new PostgreSQLContainer<>("postgres:16")
         .withDatabaseName("testdb")
         .withUsername("testuser")
-        .withPassword("testpass");
+        .withPassword("testpass")
+        .withExposedPorts(5432)
+        .withCreateContainerCmdModifier(cmd -> cmd.withHostName("localhost"));
     
     //INJECTION DE LA CONFIGURATION DANS SPRING
     @DynamicPropertySource

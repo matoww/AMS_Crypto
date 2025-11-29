@@ -1,5 +1,6 @@
 secrets.txt
 *mvn*
+serveur-crypto.p12
 
 HELP.md
 target/

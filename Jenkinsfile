@@ -13,9 +13,11 @@ pipeline {
         stage('Run Unit Tests') {
             steps {
                 //utilisation d'un docker pour les tests afin de s'assurer de la bonne connexion à la BDD de test
-                docker.image('maven:3-openjdk-21').inside('-v /var/run/docker.sock:/var/run/docker.sock') {
-                    dir('serveur') {
-                        sh 'mvn test'
+                script {
+                    docker.image('maven:3-openjdk-21').inside('-v /var/run/docker.sock:/var/run/docker.sock') {
+                        dir('serveur') {
+                            sh 'mvn test'
+                        }
                     }
                 }
             }

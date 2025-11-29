@@ -23,9 +23,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                dir('serveur') {
-                    sh 'docker build -t $REGISTRY/$IMAGE_NAME:latest .'
-                }
+                sh 'docker build -t $REGISTRY/$IMAGE_NAME:latest .'
             }
         }
 

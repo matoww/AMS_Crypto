@@ -12,8 +12,10 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                sh 'npm install'
-                sh 'npm run build'
+                dir('vue-crypto') {
+                    sh 'npm install'
+                    sh 'npm run build'
+                }
             }
         }
 

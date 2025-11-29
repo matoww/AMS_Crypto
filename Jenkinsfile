@@ -13,7 +13,7 @@ pipeline {
         stage('Run Unit Tests') {
             steps {
                 dir('serveur') {
-                    withMaven(maven: 'Maven 3'){
+                    withMaven(maven: 'M3'){
                         sh 'mvn test'
                     }
                 }

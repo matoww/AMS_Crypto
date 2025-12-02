@@ -17,6 +17,7 @@ spec:
       containers:
       - name: serveur-api-crypto-container
         image: matow648/serveur-api-crypto:latest
+        imagePullPolicy: Always
         env:
         - name: DB_HOST
           value: "Crypto-db"

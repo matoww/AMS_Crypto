@@ -27,9 +27,9 @@ export default {
     data() {
         return {
             form: {
-                username: '',
+                nomUtilisateur: '',
                 email: '',
-                password: ''
+                motDePasse: ''
             },
             message: ''
         }

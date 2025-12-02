@@ -3,6 +3,7 @@ package ams_crypto.serveur.Controller;
 import org.springframework.web.bind.annotation.RestController;
 
 import ams_crypto.serveur.Model.DTO.Connexion;
+import ams_crypto.serveur.Model.DTO.Register;
 import ams_crypto.serveur.Model.Entity.Utilisateur;
 import ams_crypto.serveur.Model.Service.UtilisateurService;
 import ams_crypto.serveur.Model.Service.Auth.JwtService;
@@ -10,10 +11,12 @@ import ams_crypto.serveur.Model.Service.Auth.JwtService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 
 @RestController
-public class UtilisateurController {
+@RequestMapping("/auth")
+public class AuthenticationController {
 
     @Autowired
     private JwtService jwtService;
@@ -34,5 +37,14 @@ public class UtilisateurController {
         return token;
     }
     
+    @PostMapping("/register")
+    public String register(@RequestBody Register register) {
+        Utilisateur newUser = new Utilisateur();
+        newUser.setNomUtilisateur(register.getNomUtilisateur());
+        newUser.setEmail(register.getEmail());
+        newUser.setMotDePasse(register.getMotDePasse());
+        utilisateurService.saveUtilisateur(newUser);
+        return "User registered successfully";
+    }
     
 }

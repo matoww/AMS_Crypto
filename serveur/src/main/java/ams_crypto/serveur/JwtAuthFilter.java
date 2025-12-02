@@ -46,7 +46,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                 return;
             }
-        } else if (!request.getRequestURI().startsWith("/login")) {
+        } else if (!request.getRequestURI().startsWith("/auth")) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             return;
         }

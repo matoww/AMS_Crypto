@@ -24,8 +24,13 @@ public class UtilisateurService {
         return utilisateurRepository.findByNomUtilisateur(nomUtilisateur);
     }
 
+    public Utilisateur getUtilisateurByEmail(String email) {
+        return utilisateurRepository.findByEmail(email);
+    }
+
     public Utilisateur saveUtilisateur(Utilisateur utilisateur) {
         utilisateur.setMotDePasse(passwordEncoder.encode(utilisateur.getMotDePasse()));
+        utilisateur.setRole("USER");
         return utilisateurRepository.save(utilisateur);
     }
 

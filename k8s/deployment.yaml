@@ -28,7 +28,7 @@ metadata:
   name: vue-frontend-service
 spec:
   selector:
-    app: vue-frontend
+    app: vue-crypto
   ports:
     - protocol: TCP
       port: 80       

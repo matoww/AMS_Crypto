@@ -17,6 +17,7 @@ spec:
       containers:
       - name: vue-crypto-container
         image: matow648/vue-crypto:latest
+        imagePullPolicy: Always
         env:
         - name: SERVEUR_API_CRYPTO_URL
           value: "http://serveur-api-crypto-service:8080"

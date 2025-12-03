@@ -1,11 +1,6 @@
 <template>
     <form @submit.prevent="inscription">
         <div class="form-group">
-            <label for="username">Nom d'Utilisateur : </label>
-            <input type="text" v-model="form.nomUtilisateur" placeholder="Nom d'Utilisateur" required>
-        </div>
-
-        <div class="form-group">
             <label for="email">Email : </label>
             <input type="email" v-model="form.email" placeholder="email" required>
         </div>
@@ -15,7 +10,7 @@
             <input type="password" v-model="form.motDePasse" placeholder="Mot De Passe" required>
         </div>
 
-        <button type="submit">S'inscrire</button>
+        <button type="submit">Se Connecter</button>
         
         <p v-if="message" class="error">{{ message }}</p>
     </form>
@@ -27,7 +22,6 @@ export default {
     data() {
         return {
             form: {
-                nomUtilisateur: '',
                 email: '',
                 motDePasse: ''
             },
@@ -35,11 +29,11 @@ export default {
         }
     },
     methods: {
-        async inscription() {
+        async connexion() {
             console.log("Envoi du formulaire...", this.form);
 
             try {
-                const response = await fetch('https://serveur-api-crypto-service:8080/auth/register', {
+                const response = await fetch('https://serveur-api-crypto-service:8080/auth/login', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -49,11 +43,10 @@ export default {
                 });
 
                 if (response.ok) {
-                    this.message = "Inscription réussie !";
-                    // Optionnel : Rediriger vers la page de login après succès
-                    // this.$router.push('/login');
+                    this.message = "Connexion réussie !";
+                    this.$router.push('/');
                 } else {
-                    this.message = "Erreur lors de l'inscription.";
+                    this.message = "Mauvais mot de passe/email";
                 }
 
             } catch (error) {

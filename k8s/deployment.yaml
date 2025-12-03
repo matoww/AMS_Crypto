@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: vue-crypto-container
-        image: matow648/vue-crypto:latest
+        image: matow648/vue-crypto:IMAGE_TAG
         imagePullPolicy: Always
         env:
         - name: SERVEUR_API_CRYPTO_URL

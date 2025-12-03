@@ -1,5 +1,5 @@
 <template>
-    <form @submit.prevent="inscription">
+    <form @submit.prevent="connexion">
         <div class="form-group">
             <label for="email">Email : </label>
             <input type="email" v-model="form.email" placeholder="email" required>
@@ -14,6 +14,7 @@
         
         <p v-if="message" class="error">{{ message }}</p>
     </form>
+    <router-link to="/register">S'inscrire</router-link>>
 </template>
 
 <script>

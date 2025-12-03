@@ -23,7 +23,7 @@ pipeline {
         stage('Docker Build') {
             steps {
                 script {
-                    sh 'docker build -t $REGISTRY/$IMAGE_NAME:latest .'
+                    sh 'docker build -t $REGISTRY/$IMAGE_NAME:$IMAGE_TAG .'
                 }
             }
         }

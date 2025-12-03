@@ -39,7 +39,7 @@ export default {
             console.log("Envoi du formulaire...", this.form);
 
             try {
-                const response = await fetch('/auth/register', {
+                const response = await fetch('https://serveur-api-crypto-service:8080/auth/register', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

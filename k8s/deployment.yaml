@@ -20,7 +20,7 @@ spec:
         imagePullPolicy: Always
         env:
         - name: SERVEUR_API_CRYPTO_URL
-          value: "http://serveur-api-crypto-service:8080"
+          value: "https://serveur-api-crypto-service:8080"
 
 ---
 apiVersion: v1

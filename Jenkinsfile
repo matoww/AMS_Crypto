@@ -41,7 +41,7 @@ pipeline {
             steps {
                 script {
                     sh """
-                    sed 's|IMAGE_TAG|${BUILD_NUMBER}|g' k8s/deployment.yaml.template > k8s/deployment.yaml
+                    sed 's|IMAGE_TAG|${BUILD_NUMBER}|g' k8s/deployment.yaml > k8s/deployment.yaml
                     """
                 }
             }

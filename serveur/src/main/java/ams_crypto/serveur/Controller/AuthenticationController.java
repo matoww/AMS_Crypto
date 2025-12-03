@@ -26,7 +26,7 @@ public class AuthenticationController {
 
     @PostMapping("/login")
     public String connexion(@RequestBody Connexion connexion) {
-        Utilisateur user = utilisateurService.getUtilisateurById(connexion.getId());
+        Utilisateur user = utilisateurService.getUtilisateurByEmail(connexion.getEmail());
 
         if (user == null || !utilisateurService.checkPassword(user, connexion.getMotDePasse())) {
             return "Invalid credentials";

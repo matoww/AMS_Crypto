@@ -1,15 +1,15 @@
 package ams_crypto.serveur.Model.DTO;
 
 public class Connexion {
-    private Long id;
+    private String email;
     private String motDePasse;
 
-    public Long getId() {
-        return id;
+    public String getEmail() {
+        return email;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getMotDePasse() {

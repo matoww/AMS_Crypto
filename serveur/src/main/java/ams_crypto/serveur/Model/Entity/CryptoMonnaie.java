@@ -13,7 +13,7 @@ public class CryptoMonnaie {
     private Long idCrypto;
     private String nom;
     private String symbole;
-    @OneToMany
+    @OneToMany(mappedBy = "cryptoMonnaie")
     private List<CryptoInfo> cryptoInfos;
 
     public CryptoMonnaie(){}

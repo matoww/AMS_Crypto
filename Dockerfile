@@ -9,4 +9,4 @@ RUN pip install -r requirements.txt
 COPY src/. .
 
 # Commande de lancement
-CMD ["python", "test.py"]
+CMD ["python", "Collector.py"]

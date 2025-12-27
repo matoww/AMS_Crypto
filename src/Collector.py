@@ -15,7 +15,7 @@ if response.status_code != 200:
 crypto_data = response.json()["data"]  # liste de cryptos
 
 # --- Étape 2 : récupérer le JWT depuis ton backend ---
-login_url = "http://localhost:32080/auth/login"  # adapte si HTTPS
+login_url = "https://localhost:32080/auth/login"  # adapte si HTTPS
 login_payload = {
     "username": os.getenv("ADMIN_MAIL"),
     "password": os.getenv("ADMIN_PASSWORD")
@@ -30,7 +30,7 @@ if login_response.status_code != 200:
 jwt_token = login_response.json()["token"]  # selon ton backend, la clé peut être "jwt" ou "accessToken"
 
 # --- Étape 3 : envoyer les données vers ton backend ---
-submit_url = "http://localhost:32080/addCrypto"  # adapte selon ton endpoint
+submit_url = "https://localhost:32080/addCrypto"  # adapte selon ton endpoint
 submit_response = requests.post(submit_url, json=crypto_data, headers={"Authorization": f"Bearer {jwt_token}"})
 
 if submit_response.status_code == 200:

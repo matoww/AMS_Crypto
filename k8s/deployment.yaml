@@ -6,7 +6,7 @@ metadata:
     app: python-coincap
 spec:
   
-  schedule: "* * * * *"
+  schedule: "*/5 * * * *"
   
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 1

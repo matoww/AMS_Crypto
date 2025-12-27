@@ -1,62 +1,35 @@
-/* --- DESIGN SYSTEM & VARIABLES --- */
-:root {
-  /* Fonds principaux */
-  --bg-dark-deep: #080a0c;
-  --bg-dark-soft: #121519;
-  --bg-card: #1a1e23;
+@import './base.css';
 
-  /* Gradients Nobles */
-  --grad-royal-green: linear-gradient(145deg, #0a2e1f, #144d34);
-  --grad-background:radial-gradient(circle at 50% -20% ,#144d34,var(--bg-dark-deep));
-  --grad-napoleon-blue: linear-gradient(145deg, #001a35, #003366);
-  --grad-bordeaux: linear-gradient(145deg, #4d0a0a, #7a1212);
-
-  /* Accents */
-  --accent-gold: #c5a059; /* Pour le côté noble/premium */
-  --text-primary: #e6e8eb;
-  --text-secondary: #9ba3af;
-
-  /* Statuts réactifs (Crypto) */
-  --color-up: #00ff95;
-  --color-down: #ff4d4d;
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-weight: normal;
 }
 
-html,body{
-  background-image: var(--grad-background);
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  height: 100%;
-  width: 100%;
-  margin: 0;
-  overflow: hidden;
-  color: var(--text-primary) !important;
+a,
+.green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
 }
 
-.register-btn {
-  background: var(--grad-napoleon-blue);
-  border: 1px solid rgba(197, 160, 89, 0.3); /* Or tamisé */
-  color: var(--text-primary);
-  padding: 12px 24px;
-  border-radius: 6px;
-  transition: all 0.3s ease;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  font-size: 0.85rem;
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(160, 100%, 37%, 0.2);
+  }
 }
 
-.register-btn:hover {
-  border-color: var(--accent-gold);
-  box-shadow: 0 0 15px rgba(197, 160, 89, 0.2);
-  transform: translateY(-1px);
-  filter: brightness(1.2);
-}
+@media (min-width: 1024px) {
+  body {
+    display: flex;
+    place-items: center;
+  }
 
-.login-bar{
-  width: 20%;
-  height: 100vh;
-}
-
-form{
-  width: fit-content;
+  #app {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 2rem;
+  }
 }

@@ -1,26 +1,24 @@
 <template>
-    <div class="d-flex flex-column align-items-center bg-dark p-4 login-bar">
-        <form @submit.prevent="inscription" class="d-flex flex-column justify-content-center">
-            <div class="d-flex flex-column mb-3">
-                <label for="username">Nom d'Utilisateur : </label>
-                <input type="text" v-model="form.nomUtilisateur" class="form-control" placeholder="Nom d'Utilisateur" required>
-            </div>
+    <form @submit.prevent="inscription">
+        <div class="form-group">
+            <label for="username">Nom d'Utilisateur : </label>
+            <input type="text" v-model="form.nomUtilisateur" placeholder="Nom d'Utilisateur" required>
+        </div>
 
-            <div class="d-flex flex-column mb-3">
-                <label for="email">Email : </label>
-                <input type="email" v-model="form.email" class="form-control" placeholder="email" required>
-            </div>
+        <div class="form-group">
+            <label for="email">Email : </label>
+            <input type="email" v-model="form.email" placeholder="email" required>
+        </div>
 
-            <div class="d-flex flex-column mb-3">
-                <label for="password">Mot De Passe : </label>
-                <input type="password" v-model="form.motDePasse" class="form-control" placeholder="Mot De Passe" required>
-            </div>
+        <div class="form-group">
+            <label for="password">Mot De Passe : </label>
+            <input type="password" v-model="form.motDePasse" placeholder="Mot De Passe" required>
+        </div>
 
-            <button type="submit" class="btn register-btn">S'inscrire</button>
-            
-            <p v-if="message" class="error">{{ message }}</p>
-        </form>
-    </div>
+        <button type="submit">S'inscrire</button>
+        
+        <p v-if="message" class="error">{{ message }}</p>
+    </form>
 </template>
 
 <script>

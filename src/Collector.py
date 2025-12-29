@@ -1,5 +1,9 @@
 import requests
 import os
+import urllib3
+
+# Désactiver les warnings SSL (auto-signé)
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # --- Étape 1 : récupérer les infos CoinCap ---
 api_key = os.getenv("API_KEY")

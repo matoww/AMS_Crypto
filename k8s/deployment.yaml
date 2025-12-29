@@ -25,7 +25,7 @@ spec:
             image: matow648/python-coincap:IMAGE_TAG 
             env:
             - name: MAIL_ADMIN
-              value: "admin@gmail.com"
+              value: admin@gmail.com
             - name: API_KEY
             - name: ADMIN_PASSWORD
               valueFrom:

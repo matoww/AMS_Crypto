@@ -20,6 +20,8 @@ crypto_data = response.json()["data"]  # liste de cryptos
 
 # --- Étape 2 : récupérer le JWT depuis ton backend ---
 login_url = "https://serveur-api-crypto-service:8080/auth/login"
+print(os.getenv("ADMIN_MAIL"))
+print(os.getenv("ADMIN_PASSWORD"))
 login_payload = {
     "email": os.getenv("ADMIN_MAIL"),
     "motDePasse": os.getenv("ADMIN_PASSWORD")

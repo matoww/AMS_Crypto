@@ -12,6 +12,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.http.ResponseEntity;
+import java.util.Map;
 
 
 @RestController
@@ -25,11 +27,11 @@ public class AuthenticationController {
     private UtilisateurService utilisateurService;
 
     @PostMapping("/login")
-    public String connexion(@RequestBody Connexion connexion) {
+    public ResponseEntity<java.util.Map<String, Object>> connexion(@RequestBody Connexion connexion) {
         Utilisateur user = utilisateurService.getUtilisateurByEmail(connexion.getEmail());
 
         if (user == null || !utilisateurService.checkPassword(user, connexion.getMotDePasse())) {
-            return "Invalid credentials";
+            return ResponseEntity.status(401).body(Map.of("error", "Invalid credentials"));
         }
 
         String token = jwtService.generateToken(user);

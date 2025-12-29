@@ -34,7 +34,12 @@ public class AuthenticationController {
 
         String token = jwtService.generateToken(user);
 
-        return token;
+        return ResponseEntity.ok(
+            Map.of(
+                "token", token,
+                "type", "Bearer"
+            )
+        );
     }
     
     @PostMapping("/register")

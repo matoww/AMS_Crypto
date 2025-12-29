@@ -1,0 +1,526 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.auth-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #000000 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Arrière-plan animé */
+.background-blobs {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    width: 384px;
+    height: 384px;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+    filter: blur(64px);
+    opacity: 0.1;
+    animation: blob 7s infinite;
+}
+
+.blob-1 {
+    top: 0;
+    left: 25%;
+    background: #3b82f6;
+}
+
+.blob-2 {
+    top: 0;
+    right: 25%;
+    background: #a855f7;
+    animation-delay: 2s;
+}
+
+.blob-3 {
+    bottom: 0;
+    left: 50%;
+    background: #ec4899;
+    animation-delay: 4s;
+}
+
+@keyframes blob {
+    0%, 100% { 
+        transform: translate(0, 0) scale(1); 
+    }
+    33% { 
+        transform: translate(30px, -50px) scale(1.1); 
+    }
+    66% { 
+        transform: translate(-20px, 20px) scale(0.9); 
+    }
+}
+
+/* Animations de cryptos en arrière-plan */
+.crypto-animations {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.crypto-symbol {
+    position: absolute;
+    font-size: 3rem;
+    font-weight: 700;
+    opacity: 0;
+    animation: floatCrypto 8s ease-in-out infinite;
+}
+
+.crypto-symbol:nth-child(1) {
+    left: 10%;
+    top: 20%;
+    animation-delay: 0s;
+    color: #f7931a;
+}
+
+.crypto-symbol:nth-child(2) {
+    right: 15%;
+    top: 30%;
+    animation-delay: 2s;
+    color: #627eea;
+}
+
+.crypto-symbol:nth-child(3) {
+    left: 20%;
+    bottom: 25%;
+    animation-delay: 4s;
+    color: #26a17b;
+}
+
+.crypto-symbol:nth-child(4) {
+    right: 10%;
+    bottom: 20%;
+    animation-delay: 6s;
+    color: #345d9d;
+}
+
+.crypto-symbol:nth-child(5) {
+    left: 50%;
+    top: 15%;
+    animation-delay: 1s;
+    color: #00d4aa;
+}
+
+.crypto-symbol:nth-child(6) {
+    right: 40%;
+    bottom: 30%;
+    animation-delay: 3s;
+    color: #8247e5;
+}
+
+@keyframes floatCrypto {
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg) scale(0.8);
+    }
+    10% {
+        opacity: 0.15;
+    }
+    50% {
+        opacity: 0.2;
+        transform: translateY(-30px) rotate(15deg) scale(1);
+    }
+    90% {
+        opacity: 0.15;
+    }
+}
+
+/* Wrapper principal */
+.auth-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 448px;
+}
+
+/* Carte d'authentification */
+.auth-card {
+    background: rgba(30, 41, 59, 0.5);
+    backdrop-filter: blur(24px);
+    border-radius: 1rem;
+    border: 1px solid rgba(71, 85, 105, 0.5);
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.icon-wrapper {
+    display: inline-flex;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.icon-wrapper svg {
+    width: 2rem;
+    height: 2rem;
+    color: white;
+}
+
+h1 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    letter-spacing: -0.025em;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 0.875rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+}
+
+/* Form groups */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.025em;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.25rem;
+    height: 1.25rem;
+    color: #64748b;
+}
+
+input {
+    width: 100%;
+    background: rgba(51, 65, 85, 0.5);
+    border: 1px solid #475569;
+    border-radius: 0.5rem;
+    padding: 0.75rem 2.5rem;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s;
+}
+
+.toggle-password:hover {
+    color: #cbd5e1;
+}
+
+.toggle-password svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Options (Remember me & Forgot password) */
+.options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    margin-bottom: 1.25rem;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.remember-me:hover {
+    color: #cbd5e1;
+}
+
+.remember-me input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    margin-right: 0.5rem;
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: #60a5fa;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.forgot-link:hover {
+    color: #93c5fd;
+}
+
+/* Conditions d'utilisation */
+.terms {
+    margin-bottom: 1.25rem;
+}
+
+.terms-checkbox {
+    display: flex;
+    align-items: flex-start;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.terms-checkbox input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    margin-right: 0.5rem;
+    margin-top: 0.15rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.terms-checkbox a {
+    color: #60a5fa;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.terms-checkbox a:hover {
+    color: #93c5fd;
+    text-decoration: underline;
+}
+
+/* Bouton principal */
+.btn-primary {
+    width: 100%;
+    background: linear-gradient(to right, #2563eb, #3b82f6);
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    letter-spacing: 0.025em;
+}
+
+.btn-primary:not(:disabled):hover {
+    background: linear-gradient(to right, #1d4ed8, #2563eb);
+    transform: scale(1.02);
+}
+
+.btn-primary:disabled {
+    background: linear-gradient(to right, #475569, #475569);
+    cursor: not-allowed;
+}
+
+.btn-primary:disabled:hover {
+    transform: none;
+}
+
+.loading-state {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.spinner {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Messages */
+.error-message {
+    margin-top: 1.25rem;
+    padding: 0.75rem;
+    background: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 0.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.success-message {
+    margin-top: 1.25rem;
+    padding: 0.75rem;
+    background: rgba(34, 197, 94, 0.1);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 0.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+}
+
+/* Divider */
+.divider {
+    position: relative;
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #475569;
+}
+
+.divider span {
+    position: relative;
+    padding: 0 0.5rem;
+    background: rgba(30, 41, 59, 0.5);
+    color: #94a3b8;
+    font-size: 0.875rem;
+}
+
+/* Boutons sociaux */
+.social-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.btn-social {
+    background: rgba(51, 65, 85, 0.5);
+    border: 1px solid #475569;
+    color: #cbd5e1;
+    padding: 0.625rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.btn-social:hover {
+    background: #334155;
+}
+
+/* Texte de switch (inscription/connexion) */
+.switch-text {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.875rem;
+    margin-top: 1.5rem;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.switch-text a {
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+    margin-left: 0.25rem;
+}
+
+.switch-text a:hover {
+    color: #93c5fd;
+}
+
+/* Footer */
+.footer-text {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.footer-text a {
+    color: #60a5fa;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-text a:hover {
+    color: #93c5fd;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .auth-card {
+        padding: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+}

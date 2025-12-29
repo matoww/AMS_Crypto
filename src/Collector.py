@@ -25,7 +25,7 @@ login_payload = {
     "password": os.getenv("ADMIN_PASSWORD")
 }
 
-login_response = requests.post(login_url, json=login_payload)
+login_response = requests.post(login_url, json=login_payload,verify=False)
 
 if login_response.status_code != 200:
     print(f"Erreur login {login_response.status_code}: {login_response.text}")
@@ -35,7 +35,7 @@ jwt_token = login_response.json()["token"]  # selon ton backend, la clé peut ê
 
 # --- Étape 3 : envoyer les données vers ton backend ---
 submit_url = "https://serveur-api-crypto-service:8080/addCrypto"  # adapte selon ton endpoint
-submit_response = requests.post(submit_url, json=crypto_data, headers={"Authorization": f"Bearer {jwt_token}"})
+submit_response = requests.post(submit_url, json=crypto_data, headers={"Authorization": f"Bearer {jwt_token}"}, verify=False)
 
 if submit_response.status_code == 200:
     print("Données envoyées avec succès !")

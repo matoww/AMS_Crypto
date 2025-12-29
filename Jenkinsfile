@@ -2,14 +2,15 @@ pipeline {
     agent any
 
     environment {
-        REGISTRY = "docker.io/matow648"  // ton Docker Hub
-        IMAGE_NAME = "python-coincap"          // change pour chaque service
+        REGISTRY = "docker.io/matow648"
+        IMAGE_NAME = "python-coincap"
+        IMAGE_TAG = "${BUILD_NUMBER}"
     }
 
     stages {
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t $REGISTRY/$IMAGE_NAME:latest .'
+                sh 'docker build -t $REGISTRY/$IMAGE_NAME:$IMAGE_TAG .'
             }
         }
 
@@ -17,7 +18,17 @@ pipeline {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'USER', passwordVariable: 'PASS')]) {
                     sh 'echo $PASS | docker login -u $USER --password-stdin'
-                    sh 'docker push $REGISTRY/$IMAGE_NAME:latest'
+                    sh 'docker push $REGISTRY/$IMAGE_NAME:$IMAGE_TAG'
+                }
+            }
+        }
+
+        stage('Prepare Deployment') {
+            steps {
+                script {
+                    sh """
+                    sed -i "s|IMAGE_TAG|${IMAGE_TAG}|g" k8s/deployment.yaml
+                    """
                 }
             }
         }

@@ -22,7 +22,7 @@ spec:
           restartPolicy: Never 
           containers:
           - name: python-coincap-container
-            image: matow648/python-coincap:latest 
+            image: matow648/python-coincap:IMAGE_TAG 
             env:
             - name: MAIL_ADMIN
               value: "admin@gmail.com"

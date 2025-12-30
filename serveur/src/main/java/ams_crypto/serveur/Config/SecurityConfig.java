@@ -29,7 +29,7 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/auth/*").permitAll()
-                .requestMatchers("/addCrypto").hasRole("ADMIN")
+                .requestMatchers("/addCrypto").hasAuthority("ADMIN")
                 .anyRequest().authenticated()
             )
             .csrf(csrf -> csrf.disable())

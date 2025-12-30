@@ -13,9 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.context.SecurityContextHolder;
 
-import java.security.Security;
 import java.util.Map;
 
 
@@ -56,13 +54,4 @@ public class AuthenticationController {
         utilisateurService.saveUtilisateur(newUser);
         return "User registered successfully";
     }
-
-    @PostMapping("/testRole")
-    //récupère le role de l'utilisateur à partir de la session créée
-    public String role(){
-        SecurityContextHolder.getContext().getAuthentication().getAuthorities();
-        System.out.println("Role de l'utilisateur : " + SecurityContextHolder.getContext().getAuthentication().getAuthorities());
-        return "Role retrieved successfully";
-    }
-    
 }

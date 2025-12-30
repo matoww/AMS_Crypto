@@ -5,12 +5,13 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import ams_crypto.serveur.Model.Entity.CryptoInfo;
 import ams_crypto.serveur.Model.Entity.CryptoMonnaie;
 import ams_crypto.serveur.Model.Service.CryptoInfoService;
 import ams_crypto.serveur.Model.Service.CryptoMonnaieService;
-
+@RestController
 public class InfoCryptoController {
 
     @Autowired

@@ -6,6 +6,7 @@ import urllib3
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # --- Étape 1 : récupérer les infos CoinCap ---
+print("API key : ",os.getenv("API_KEY"))
 api_key = os.getenv("API_KEY")
 coincap_url = "https://rest.coincap.io/v3/assets"
 parameters = {"limit": 20}

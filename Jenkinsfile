@@ -7,6 +7,10 @@ pipeline {
         IMAGE_TAG = "${BUILD_NUMBER}"
         TESTCONTAINERS_RYUK_DISABLED = 'true'          
     }
+    tools {
+        jdk 'Java21'
+        maven 'M3'
+    }
 
     
 

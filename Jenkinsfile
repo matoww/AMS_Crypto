@@ -8,34 +8,31 @@ pipeline {
     }
 
     stages {
-        stage('Build Docker Image') {
+        stage('Build & Push Docker Image') {
             steps {
-                sh 'docker build -t $REGISTRY/$IMAGE_NAME:$IMAGE_TAG .'
-            }
-        }
-
-        stage('Push Image to Docker Hub') {
-            steps {
-                withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'USER', passwordVariable: 'PASS')]) {
-                    sh 'echo $PASS | docker login -u $USER --password-stdin'
-                    sh 'docker push $REGISTRY/$IMAGE_NAME:$IMAGE_TAG'
+                script {
+                    // On utilise le plugin Docker au lieu du shell
+                    // 'dockerhub-creds' doit être de type "Username with password"
+                    docker.withRegistry('https://index.docker.io/v1/', 'dockerhub-creds') {
+                        def appImage = docker.build("${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}")
+                        appImage.push()
+                    }
                 }
             }
         }
 
         stage('Prepare Deployment') {
             steps {
-                script {
-                    sh """
-                    sed -i "s|IMAGE_TAG|${IMAGE_TAG}|g" k8s/deployment.yaml
-                    """
-                }
+                // sed est généralement présent de base dans l'image Jenkins (Debian)
+                sh "sed -i 's|IMAGE_TAG|${IMAGE_TAG}|g' k8s/deployment.yaml"
             }
         }
 
         stage('Deploy to Kubernetes') {
             steps {
                 withKubeConfig([credentialsId: 'kubeconfig']) {
+                    // Si kubectl n'est pas trouvé, il faudra l'installer dans le conteneur 
+                    // ou utiliser un agent avec kubectl pré-installé
                     sh 'kubectl apply -f k8s/deployment.yaml'
                 }
             }

@@ -26,7 +26,6 @@ spec:
             env:
             - name: MAIL_ADMIN
               value: admin@gmail.com
-            - name: API_KEY
             - name: ADMIN_PASSWORD
               valueFrom:
                 secretKeyRef:

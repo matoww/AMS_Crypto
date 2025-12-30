@@ -73,3 +73,4 @@ coverage
 __screenshots__/
 
 .vite
+application-dev.properties

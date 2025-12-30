@@ -1,20 +1,23 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 // 1. On importe les pages (les "Vues")
-// Attention : Assure-toi que ces fichiers existent bien dans le dossier 'views' !
-import HomeView from '../App.vue'
 import RegisterView from '../views/Register.vue'
 import ConnexionView from '@/views/Connexion.vue'
+import AccueilView from '@/views/Accueil.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   
   routes: [
     {
-      path: '/', 
-      name: 'home',
-      component: HomeView 
+      path: '/',
+      redirect: '/accueil'
     },
+    {
+      path: '/accueil',
+      name: 'accueil',
+      component: AccueilView
+    },  
     {
       path: '/register',
       name: 'register',

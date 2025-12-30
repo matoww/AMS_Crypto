@@ -34,11 +34,31 @@ if login_response.status_code != 200:
 jwt_token = login_response.json()["token"]  
 
 # --- Étape 3 : envoyer les données vers ton backend ---
-submit_url = "https://serveur-api-crypto-service:8080/addCrypto" 
-submit_response = requests.post(submit_url, json=crypto_data, headers={"Authorization": f"Bearer {jwt_token}"}, verify=False)
+crypto_payloads = []
 
-if submit_response.status_code == 200:
-    print("Données envoyées avec succès !")
-else:
-    print(f"Erreur envoi {submit_response.status_code}: {submit_response.text}")
+for crypto in crypto_data:
+    payload = {
+        "name": crypto.get("name"),
+        "symbol": crypto.get("symbol"),
+        "priceUSD": float(crypto.get("priceUsd", 0)),
+        "stock": float(crypto.get("supply", 0)),
+        "volumeEchange": float(crypto.get("volumeUsd24Hr", 0)),
+        "variation": float(crypto.get("changePercent24Hr", 0)),
+        "stable": 0.0  # CoinCap ne donne pas ce champ, tu peux le remplir manuellement
+    }
+    crypto_payloads.append(payload)
+
+submit_url = "https://serveur-api-crypto-service:8080/addCrypto"
+
+for crypto in crypto_payloads:
+    response = requests.post(
+        submit_url,
+        params=crypto,           # <- en QueryString pour @RequestParam
+        headers={"Authorization": f"Bearer {jwt_token}"},
+        verify=False
+    )
+    if response.status_code == 200:
+        print(f"{crypto['name']} envoyé avec succès !")
+    else:
+        print(f"Erreur pour {crypto['name']}: {response.status_code}")
 

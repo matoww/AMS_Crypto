@@ -1,6 +1,7 @@
 package ams_crypto.serveur.Controller;
 
 import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,9 +48,18 @@ public class InfoCryptoController {
     }
 
     @GetMapping("/getInfoCrypto/{nom}")
-    public List<CryptoInfo> getInfoCrypto(@PathVariable String nom, @RequestParam(required = false, defaultValue = "10") int limit) {
-        Pageable pageable = PageRequest.of(0,limit);
-        return cryptoMonnaieService.getCryptoInfoByCryptoMonnaieNameWithLimit(nom, pageable);
+    public List<CryptoInfo> getInfoCrypto(@PathVariable String nom, 
+        @RequestParam(required = false, defaultValue = "10") int limit,
+        @RequestParam(required = false) Long dateTimestamp) {
+        if(dateTimestamp==null){
+            Pageable pageable = PageRequest.of(0,limit);
+            return cryptoMonnaieService.getCryptoInfoByCryptoMonnaieNameWithLimit(nom, pageable);
+        }
+        else{
+            Instant instant = Instant.ofEpochMilli(dateTimestamp);
+            Timestamp ts = Timestamp.from(instant);
+            return cryptoMonnaieService.getCryptoInfosWithDate(nom, ts);
+        }
     }
 
     @GetMapping("/getInfoCryptoList")
@@ -66,9 +76,9 @@ public class InfoCryptoController {
     }
 
 
-    @GetMapping("/getAllCryptoNames")
-    public List<String> getAllCryptoName() {
-        return cryptoMonnaieService.getAllCryptoNames();
+    @GetMapping("/getAllCryptoNamesAndSymbol")
+    public List<List<String>> getAllCryptoName() {
+        return cryptoMonnaieService.getAllCryptoNamesAnsSymbols();
     }
     
     

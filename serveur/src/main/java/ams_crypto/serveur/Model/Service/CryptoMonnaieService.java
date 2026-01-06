@@ -1,5 +1,6 @@
 package ams_crypto.serveur.Model.Service;
 
+import java.sql.Timestamp;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +18,10 @@ public class CryptoMonnaieService {
 
     public List<String> getAllCryptoNames(){
         return cryptoMonnaieRepository.findAllNames();
+    }
+
+    public List<List<String>> getAllCryptoNamesAnsSymbols(){
+        return cryptoMonnaieRepository.findAllNamesAndSymbols();
     }
 
     public CryptoMonnaie addCryptoMonnaie(String name, String symbol){
@@ -39,7 +44,14 @@ public class CryptoMonnaieService {
         return cryptoMonnaieRepository.findAllNamesWithLimit(limit);
     }
 
+    public List<CryptoInfo> getCryptoInfosWithDate(String nom,Timestamp timestamp){
+        return cryptoMonnaieRepository.findInfoByCryptoMonnaieNameWithDate(nom,timestamp);
+    }
+
     public List<List<CryptoInfo>> getCryptoInfoByNameList(List<String> names, Pageable limit){
         return names.stream().map(name -> cryptoMonnaieRepository.findInfoByCryptoMonnaieNameWithLimit(name, limit)).toList();
+    }
+    public List<List<CryptoInfo>> getCryptoInfoByNameListDate(List<String> names, Timestamp timestamp){
+        return names.stream().map(name -> cryptoMonnaieRepository.findInfoByCryptoMonnaieNameWithDate(name, timestamp)).toList();
     }
 }

@@ -21,18 +21,17 @@
 
         <p class="hero-subtitle">
           Suivez l'évolution des cryptomonnaies en temps réel et anticipez les tendances 
-          avec nos prévisions basées sur l'IA
+          avec nos prévisions
         </p>
 
         <div class="hero-buttons">
-          <button class="btn-primary">
+          <a class="btn-primary" href="/register">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
               <polyline points="17 6 23 6 23 12"></polyline>
             </svg>
             Commencer
-          </button>
-          <button class="btn-secondary">En savoir plus</button>
+          </a>
         </div>
       </div>
     </section>
@@ -50,11 +49,18 @@
         >
           <div class="crypto-header">
             <div class="crypto-info">
-              <div class="crypto-icon" :style="{ background: `${crypto.color}20`, color: crypto.color }">
+              <div 
+                class="crypto-icon" 
+                :style="{ 
+                  background: `color-mix(in srgb, ${crypto.color}, transparent 80%)`, 
+                  color: crypto.color,
+                  border: `1px solid color-mix(in srgb, ${crypto.color}, transparent 60%)`
+                }"
+              >
                 {{ crypto.icon }}
               </div>
               <div>
-                <div class="crypto-name">{{ crypto.name }}</div>
+                <div class="crypto-name">{{ crypto.name.length < 10 ? crypto.name : crypto.name.split(" ")[0] }}</div>
                 <div class="crypto-symbol">{{ crypto.symbol }}</div>
               </div>
             </div>
@@ -67,23 +73,27 @@
                 <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline>
                 <polyline points="17 18 23 18 23 12"></polyline>
               </svg>
-              {{ Math.abs(crypto.change) }}%
+              {{ Math.abs(crypto.change[0]) }}%
             </div>
           </div>
 
           <div class="crypto-price">
-            ${{ formatPrice(crypto.price) }}
+            ${{ formatPrice(crypto.price[0]) }}
           </div>
 
           <div class="crypto-chart">
             <div 
-              v-for="i in 20" 
-              :key="i"
+              v-for="(val, index) in crypto.price" 
+              :key="index"
               class="chart-bar"
-              :class="crypto.change >= 0 ? 'positive-bar' : 'negative-bar'"
+              :class="val >= crypto.avgPrice ? 'positive-bar' : 'negative-bar'"
               :style="{ 
-                height: `${20 + Math.random() * 80}%`,
-                opacity: 0.3 + Math.random() * 0.5
+                /* On part du milieu (50%). 
+                  On calcule l'écart en % : (valeur - moyenne) / moyenne.
+                  On multiplie par 500 pour amplifier le mouvement visuel.
+                */
+                height: `${Math.min(50 + ((val - crypto.avgPrice) / crypto.avgPrice) * 2000, 100)}%`,
+                opacity: `${0.3 + Math.random() * 0.5}`
               }"
             ></div>
           </div>
@@ -123,7 +133,7 @@
           Rejoignez des milliers d'investisseurs qui font confiance à notre plateforme 
           pour leurs décisions crypto
         </p>
-        <button class="btn-cta">Créer un compte gratuitement</button>
+        <a href="/register" class="btn-cta">Créer un compte gratuitement</a>
       </div>
     </section>
   </div>
@@ -134,14 +144,16 @@ export default {
   name: 'AccueilView',
   data() {
     return {
-      cryptoData: [
-        { id: 1, name: 'Bitcoin', symbol: 'BTC', price: 43250.50, change: 2.5, icon: '₿', color: '#f7931a' },
-        { id: 2, name: 'Ethereum', symbol: 'ETH', price: 2280.75, change: -1.2, icon: 'Ξ', color: '#627eea' },
-        { id: 3, name: 'Cardano', symbol: 'ADA', price: 0.58, change: 5.8, icon: '₳', color: '#0033ad' },
-        { id: 4, name: 'Solana', symbol: 'SOL', price: 98.32, change: 3.4, icon: '◎', color: '#00d4aa' },
-        { id: 5, name: 'Polkadot', symbol: 'DOT', price: 7.42, change: -0.8, icon: '●', color: '#e6007a' },
-        { id: 6, name: 'Ripple', symbol: 'XRP', price: 0.62, change: 1.9, icon: 'X', color: '#23292f' }
-      ],
+      CRYPTO_CONFIG: {
+        'BTC': { color: '#f7931a', icon: '₿' },
+        'ETH': { color: '#627eea', icon: 'Ξ' },
+        'ADA': { color: '#0033ad', icon: '₳' },
+        'SOL': { color: '#00d4aa', icon: '◎' },
+        'DOT': { color: '#e6007a', icon: '●' },
+        'XRP': { color: '#00561b', icon: 'X' }
+      },
+      cryptoNames: [],
+      cryptoData: [],
       features: [
         { 
           svgPath: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>',
@@ -172,428 +184,97 @@ export default {
         minimumFractionDigits: 2, 
         maximumFractionDigits: 2 
       });
+    },
+
+
+    async getCryptoName() {
+      try{
+        const response = await fetch('https://localhost:32080/getCryptoNameLimit?limit=9', {
+          method: 'GET'
+        });
+        
+        if (response.ok) {
+          const cryptoNames = await response.json();
+          this.cryptoNames = cryptoNames;
+        }
+        else {
+          this.message = "Erreur lors de la récupération des données crypto.";
+        }
+
+      }
+      catch(error){
+        console.error('Erreur lors de la récupération des données crypto :', error);
+      }
+    },
+
+    async getCryptoInfo(){
+      const namesList = this.cryptoNames
+      const params = new URLSearchParams();
+      namesList.forEach(name => params.append('names', name));
+      try{
+        const response = await fetch('https://localhost:32080/getInfoCryptoList?' + params.toString(), {
+          method: 'GET'
+        });
+        
+        if (response.ok) {
+          const cryptoInfos = await response.json();
+          const finalData=[]
+          for (let i = 0; i < cryptoInfos.length; i++) {
+            const prices = cryptoInfos[i].map(item => item.prixUSD);
+            const avgPrice = prices.reduce((a, b) => a + b, 0) / prices.length;
+            const config = this.CRYPTO_CONFIG[cryptoInfos[i][0].cryptoMonnaie.symbole] || { 
+              color: this.stringToColor(cryptoInfos[i][0].cryptoMonnaie.symbole), 
+              icon: cryptoInfos[i][0].cryptoMonnaie.symbole.charAt(0) // On prend la 1ère lettre si pas d'icône
+            };
+
+            const formatedData = {
+              id: i + 1,
+              name: cryptoInfos[i][0].cryptoMonnaie.nom,
+              symbol: cryptoInfos[i][0].cryptoMonnaie.symbole,
+              price: prices,
+              change: cryptoInfos[i].map(item => item.variation),
+              avgPrice: avgPrice, 
+              icon: config.icon,
+              color: config.color
+            };
+
+            finalData.push(formatedData);
+          }
+          this.cryptoData=finalData
+        }
+        else {
+          this.message = "Erreur lors de la récupération des informations crypto.";
+        }
+      }
+      catch(error){
+        console.error('Erreur lors de la récupération des informations crypto :', error);
+      }
+    },
+
+    // Fonction pour générer une couleur fixe à partir d'une chaîne de caractères
+    stringToColor(str){
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      
+      // H (Teinte) : On utilise le hash pour varier la couleur (0-360)
+      const h = Math.abs(hash) % 360;
+      // S (Saturation) : On reste entre 70% et 90% pour avoir des couleurs vives
+      const s = 80;
+      // L (Luminosité) : On bloque entre 65% et 75% pour éviter le trop sombre
+      const l = 70;
+      
+      return `hsl(${h}, ${s}%, ${l}%)`;
+    }
+  },
+  async mounted() {
+    await this.getCryptoName();
+    if (this.cryptoNames.length > 0) {
+      await this.getCryptoInfo();
     }
   }
-};
+}
 </script>
 
-<style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
-
-.home-container {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #000000 100%);
-  font-family: 'Inter', sans-serif;
-  color: white;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Background blobs */
-.background-blobs {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.blob {
-  position: absolute;
-  width: 384px;
-  height: 384px;
-  border-radius: 50%;
-  filter: blur(64px);
-  opacity: 0.1;
-  animation: blob 7s infinite;
-}
-
-.blob-1 {
-  top: 10%;
-  left: 20%;
-  background: #3b82f6;
-}
-
-.blob-2 {
-  top: 20%;
-  right: 20%;
-  background: #a855f7;
-  animation-delay: 2s;
-}
-
-.blob-3 {
-  bottom: 10%;
-  left: 50%;
-  background: #ec4899;
-  animation-delay: 4s;
-}
-
-@keyframes blob {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -50px) scale(1.1); }
-  66% { transform: translate(-20px, 20px) scale(0.9); }
-}
-
-/* Hero Section */
-.hero-section {
-  position: relative;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
-  text-align: center;
-}
-
-.hero-content {
-  animation: fadeInUp 0.8s ease-out;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(59, 130, 246, 0.1);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  border-radius: 2rem;
-  padding: 0.5rem 1rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.875rem;
-  color: #60a5fa;
-}
-
-.hero-title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 700;
-  font-family: 'Space Grotesk', sans-serif;
-  letter-spacing: -0.025em;
-  margin-bottom: 1.5rem;
-  background: linear-gradient(to right, #60a5fa, #a78bfa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.hero-subtitle {
-  font-size: 1.25rem;
-  color: #94a3b8;
-  max-width: 700px;
-  margin: 0 auto 2rem;
-  line-height: 1.6;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.btn-primary {
-  background: linear-gradient(to right, #2563eb, #3b82f6);
-  color: white;
-  padding: 0.875rem 2rem;
-  border-radius: 0.5rem;
-  border: none;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: all 0.2s;
-  font-family: 'Space Grotesk', sans-serif;
-}
-
-.btn-primary:hover {
-  transform: scale(1.05);
-}
-
-.btn-secondary {
-  background: rgba(51, 65, 85, 0.5);
-  border: 1px solid #475569;
-  color: #cbd5e1;
-  padding: 0.875rem 2rem;
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-secondary:hover {
-  background: #334155;
-  transform: scale(1.05);
-}
-
-/* Crypto Section */
-.crypto-section {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
-}
-
-.section-title {
-  font-size: 2rem;
-  font-weight: 700;
-  font-family: 'Space Grotesk', sans-serif;
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-.crypto-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 4rem;
-}
-
-.crypto-card {
-  background: rgba(30, 41, 59, 0.5);
-  backdrop-filter: blur(24px);
-  border: 1px solid rgba(71, 85, 105, 0.5);
-  border-radius: 1rem;
-  padding: 1.5rem;
-  animation: fadeInUp 0.6s ease-out both;
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.crypto-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
-}
-
-.crypto-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-}
-
-.crypto-info {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.crypto-icon {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-}
-
-.crypto-name {
-  font-weight: 600;
-  font-size: 1.125rem;
-}
-
-.crypto-symbol {
-  color: #94a3b8;
-  font-size: 0.875rem;
-}
-
-.crypto-change {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.crypto-change.positive {
-  background: rgba(34, 197, 94, 0.1);
-  color: #86efac;
-}
-
-.crypto-change.negative {
-  background: rgba(239, 68, 68, 0.1);
-  color: #fca5a5;
-}
-
-.crypto-price {
-  font-size: 2rem;
-  font-weight: 700;
-  font-family: 'Space Grotesk', sans-serif;
-  margin-bottom: 1rem;
-}
-
-.crypto-chart {
-  height: 60px;
-  background: rgba(51, 65, 85, 0.3);
-  border-radius: 0.5rem;
-  margin-bottom: 1rem;
-  display: flex;
-  align-items: flex-end;
-  padding: 0.5rem;
-  gap: 2px;
-}
-
-.chart-bar {
-  flex: 1;
-  border-radius: 2px;
-}
-
-.chart-bar.positive-bar {
-  background: #22c55e;
-}
-
-.chart-bar.negative-bar {
-  background: #ef4444;
-}
-
-.crypto-details-btn {
-  width: 100%;
-  background: transparent;
-  border: 1px solid;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.crypto-details-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-/* Features Section */
-.features-section {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
-}
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 4rem;
-}
-
-.feature-card {
-  background: rgba(30, 41, 59, 0.5);
-  backdrop-filter: blur(24px);
-  border: 1px solid rgba(71, 85, 105, 0.5);
-  border-radius: 1rem;
-  padding: 2rem;
-  text-align: center;
-  animation: fadeInUp 0.6s ease-out both;
-  transition: transform 0.3s, background 0.3s;
-}
-
-.feature-card:hover {
-  transform: translateY(-4px);
-  background: rgba(59, 130, 246, 0.1);
-}
-
-.feature-icon {
-  width: 4rem;
-  height: 4rem;
-  margin: 0 auto 1rem;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-  border-radius: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.feature-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  font-family: 'Space Grotesk', sans-serif;
-}
-
-.feature-desc {
-  color: #94a3b8;
-  font-size: 0.875rem;
-}
-
-/* CTA Section */
-.cta-section {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
-}
-
-.cta-card {
-  background: rgba(30, 41, 59, 0.5);
-  backdrop-filter: blur(24px);
-  border: 1px solid rgba(71, 85, 105, 0.5);
-  border-radius: 1rem;
-  padding: 3rem 2rem;
-  text-align: center;
-}
-
-.cta-title {
-  font-size: 2rem;
-  font-weight: 700;
-  font-family: 'Space Grotesk', sans-serif;
-  margin-bottom: 1rem;
-}
-
-.cta-subtitle {
-  color: #94a3b8;
-  font-size: 1.125rem;
-  margin-bottom: 2rem;
-  max-width: 600px;
-  margin: 0 auto 2rem;
-}
-
-.btn-cta {
-  background: linear-gradient(to right, #2563eb, #3b82f6);
-  color: white;
-  padding: 1rem 3rem;
-  border-radius: 0.5rem;
-  border: none;
-  font-size: 1.125rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: 'Space Grotesk', sans-serif;
-}
-
-.btn-cta:hover {
-  transform: scale(1.05);
-  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .hero-section {
-    padding: 3rem 1rem;
-  }
-
-  .hero-title {
-    font-size: 2rem;
-  }
-
-  .hero-subtitle {
-    font-size: 1rem;
-  }
-
-  .crypto-grid,
-  .features-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .cta-card {
-    padding: 2rem 1rem;
-  }
-}
-</style>
+<style scoped src="@/assets/accueil.css"/>

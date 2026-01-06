@@ -113,6 +113,7 @@
 </template>
 
 <script>
+import {store} from "@/store.js"
 export default {
     name: 'ConnexionView',
     data() {
@@ -144,6 +145,8 @@ export default {
 
                 if (response.ok) {
                     this.message = "Connexion réussie !";
+                    const infoConnexion= await response.json()
+                    store.setInfo(infoConnexion.role, infoConnexion.token)
                     setTimeout(() => {
                         this.$router.push('/');
                     }, 500);
@@ -162,4 +165,4 @@ export default {
 }
 </script>
 
-<style scoped src="@/assets/auth.css"></style>
+<style scoped src="@/assets/auth.css"/>

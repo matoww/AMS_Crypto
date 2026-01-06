@@ -4,6 +4,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import RegisterView from '../views/Register.vue'
 import ConnexionView from '@/views/Connexion.vue'
 import AccueilView from '@/views/Accueil.vue'
+import CryptoDetails from '@/views/DetailCrypto.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -11,10 +12,6 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      redirect: '/accueil'
-    },
-    {
-      path: '/accueil',
       name: 'accueil',
       component: AccueilView
     },  
@@ -27,6 +24,11 @@ const router = createRouter({
       path: '/login',
       name: 'login',
       component: ConnexionView
+    },
+    {
+      path: '/details',
+      name: 'details',
+      component: CryptoDetails
     }
   ]
 })

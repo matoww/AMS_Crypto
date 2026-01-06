@@ -40,7 +40,8 @@ public class AuthenticationController {
         return ResponseEntity.ok(
             Map.of(
                 "token", token,
-                "type", "Bearer"
+                "type", "Bearer",
+                "role", user.getRole()
             )
         );
     }

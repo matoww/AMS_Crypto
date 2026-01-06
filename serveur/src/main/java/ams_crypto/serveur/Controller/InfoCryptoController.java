@@ -1,8 +1,11 @@
 package ams_crypto.serveur.Controller;
 
+import java.sql.Timestamp;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -11,6 +14,9 @@ import ams_crypto.serveur.Model.Entity.CryptoInfo;
 import ams_crypto.serveur.Model.Entity.CryptoMonnaie;
 import ams_crypto.serveur.Model.Service.CryptoInfoService;
 import ams_crypto.serveur.Model.Service.CryptoMonnaieService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
 @RestController
 public class InfoCryptoController {
 
@@ -27,14 +33,43 @@ public class InfoCryptoController {
         List<String> cryptos=cryptoMonnaieService.getAllCryptoNames();
         if(!cryptos.contains(name)){
             CryptoMonnaie cryptoMonnaie = cryptoMonnaieService.addCryptoMonnaie(name, symbol);
-            CryptoInfo cryptoInfo=new CryptoInfo(null, priceUSD, stock, volumeEchange, variation, stable, cryptoMonnaie);
+            CryptoInfo cryptoInfo=new CryptoInfo(null, priceUSD, stock, volumeEchange, variation, 
+                stable, cryptoMonnaie, Timestamp.from(java.time.Instant.now()));
             cryptoInfoService.addCryptoInfo(cryptoInfo);
         }
         else {
             CryptoMonnaie cryptoMonnaie=cryptoMonnaieService.getCryptoMonnaieByName(name);
-            CryptoInfo cryptoInfo=new CryptoInfo(null, priceUSD, stock, volumeEchange, variation, stable, cryptoMonnaie);
+            CryptoInfo cryptoInfo=new CryptoInfo(null, priceUSD, stock, volumeEchange, variation, 
+                stable, cryptoMonnaie, Timestamp.from(java.time.Instant.now()));
             cryptoInfoService.addCryptoInfo(cryptoInfo);
         }
         return "Crypto added successfully";
     }
+
+    @GetMapping("/getInfoCrypto/{nom}")
+    public List<CryptoInfo> getInfoCrypto(@PathVariable String nom, @RequestParam(required = false, defaultValue = "10") int limit) {
+        Pageable pageable = PageRequest.of(0,limit);
+        return cryptoMonnaieService.getCryptoInfoByCryptoMonnaieNameWithLimit(nom, pageable);
+    }
+
+    @GetMapping("/getInfoCryptoList")
+    public List<List<CryptoInfo>> getInfoCryptoList(@RequestParam List<String> names, @RequestParam(required = false, defaultValue = "10") int limit) {
+        Pageable pageable = PageRequest.of(0,limit);
+        return cryptoMonnaieService.getCryptoInfoByNameList(names,pageable);
+    }
+    
+
+    @GetMapping("/getCryptoNameLimit")
+    public List<String> getCryptoNameLimit(@RequestParam(required = false, defaultValue = "5") int limit) {
+        Pageable pageable = PageRequest.of(0,limit);
+        return cryptoMonnaieService.getAllCryptoNamesWithLimit(pageable);
+    }
+
+
+    @GetMapping("/getAllCryptoNames")
+    public List<String> getAllCryptoName() {
+        return cryptoMonnaieService.getAllCryptoNames();
+    }
+    
+    
 }

@@ -1,5 +1,7 @@
 package ams_crypto.serveur.Model.Entity;
 
+import java.sql.Timestamp;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -17,13 +19,14 @@ public class CryptoInfo {
     private float volumeEchange;
     private float variation;
     private float stable;
+    private Timestamp timestamp;
     @ManyToOne
     private CryptoMonnaie cryptoMonnaie;
 
     public CryptoInfo(){}
 
     public CryptoInfo(Long idInfo, float prixUSD, float stock, float volumeEchange, float variation, float stable,
-            CryptoMonnaie cryptoMonnaie) {
+            CryptoMonnaie cryptoMonnaie, Timestamp timestamp) {
         this.idInfo = idInfo;
         this.prixUSD = prixUSD;
         this.stock = stock;
@@ -31,6 +34,7 @@ public class CryptoInfo {
         this.variation = variation;
         this.stable = stable;
         this.cryptoMonnaie = cryptoMonnaie;
+        this.timestamp = timestamp;
     }
     public Long getIdInfo() {
         return idInfo;
@@ -75,6 +79,11 @@ public class CryptoInfo {
         this.cryptoMonnaie = cryptoMonnaie;
     }
 
-    
+    public Timestamp getTimestamp() {
+        return timestamp;
+    }
 
+    public void setTimestamp(Timestamp timestamp) {
+        this.timestamp = timestamp;
+    }
 }

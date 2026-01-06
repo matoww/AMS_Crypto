@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import ams_crypto.serveur.Model.Entity.CryptoInfo;
 import ams_crypto.serveur.Model.Service.CryptoMonnaieService;
 import ams_crypto.serveur.Model.Service.PrevisionService;
-import ams_crypto.serveur.Model.Service.PrevisionService.PredictionResultDTO;
+import ams_crypto.serveur.Model.DTO.PredictionResult;
 
 @RestController
 public class PrevisionController {
@@ -37,7 +37,7 @@ public class PrevisionController {
      * @return PredictionResultDTO avec toutes les données de prévision
      */
     @GetMapping("/getPrediction/{nom}")
-    public PredictionResultDTO getPrediction(
+    public PredictionResult getPrediction(
             @PathVariable String nom,
             @RequestParam(required = false, defaultValue = "14") int smaPeriod,
             @RequestParam(required = false, defaultValue = "12") int emaPeriod,
@@ -62,7 +62,7 @@ public class PrevisionController {
         }
         
         if (historicalData == null || historicalData.isEmpty()) {
-            return PredictionResultDTO.empty();
+            return PredictionResult.empty();
         }
         
         // Calculer et retourner les prévisions
@@ -86,7 +86,7 @@ public class PrevisionController {
             return new QuickPredictionDTO(0, 0, "neutral");
         }
         
-        PredictionResultDTO result = previsionService.calculatePredictions(historicalData, 14, 12, horizon);
+        PredictionResult result = previsionService.calculatePredictions(historicalData, 14, 12, horizon);
         
         String trend = result.getCombinedChange() > 2 ? "bullish" 
                      : result.getCombinedChange() < -2 ? "bearish" : "neutral";
@@ -102,7 +102,7 @@ public class PrevisionController {
      * Récupère les prévisions pour plusieurs cryptos en une seule requête.
      */
     @GetMapping("/getPredictionList")
-    public List<PredictionResultDTO> getPredictionList(
+    public List<PredictionResult> getPredictionList(
             @RequestParam List<String> names,
             @RequestParam(required = false, defaultValue = "14") int smaPeriod,
             @RequestParam(required = false, defaultValue = "12") int emaPeriod,
@@ -125,7 +125,7 @@ public class PrevisionController {
             }
             
             if (historicalData == null || historicalData.isEmpty()) {
-                return PredictionResultDTO.empty();
+                return PredictionResult.empty();
             }
             
             return previsionService.calculatePredictions(historicalData, finalSmaPeriod, finalEmaPeriod, finalHorizon);

@@ -5,6 +5,7 @@ import RegisterView from '../views/Register.vue'
 import ConnexionView from '@/views/Connexion.vue'
 import AccueilView from '@/views/Accueil.vue'
 import CryptoDetails from '@/views/DetailCrypto.vue'
+import PredictionView from '@/views/Previsions.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -29,6 +30,11 @@ const router = createRouter({
       path: '/details',
       name: 'details',
       component: CryptoDetails
+    },
+    {
+      path: '/prevision',
+      name: 'prevision',
+      component: PredictionView
     }
   ]
 })

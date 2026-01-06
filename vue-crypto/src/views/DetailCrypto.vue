@@ -3,6 +3,31 @@
     <!-- Barre de sélection des cryptos -->
     <div class="crypto-selector">
       <div class="crypto-selector-inner">
+        <!-- Barre de recherche -->
+        <div class="search-container">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input 
+            type="text" 
+            v-model="searchQuery" 
+            placeholder="Rechercher une crypto..."
+            class="search-input"
+          />
+          <button 
+            v-if="searchQuery" 
+            @click="searchQuery = ''"
+            class="clear-search"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Navigation gauche -->
         <button 
           class="nav-arrow left" 
           @click="scrollLeft"
@@ -13,25 +38,27 @@
           </svg>
         </button>
         
+        <!-- Liste des cryptos -->
         <div class="crypto-list-wrapper" ref="cryptoListWrapper">
           <button
-            v-for="crypto in cryptoList"
-            :key="crypto.symbol"
+            v-for="crypto in filteredCryptoList"
+            :key="crypto.name"
             @click="selectCrypto(crypto)"
-            :class="['crypto-btn', { active: selectedCrypto?.symbol === crypto.symbol }]"
+            :class="['crypto-btn', { active: selectedCrypto?.name === crypto.name }]"
             :style="getCryptoButtonStyle(crypto)"
-            :ref="el => { if (selectedCrypto?.symbol === crypto.symbol) activeCryptoBtn = el }"
+            :ref="el => { if (selectedCrypto?.name === crypto.name) activeCryptoBtn = el }"
           >
             <span class="crypto-icon" :style="{ color: getCryptoConfig(crypto.symbol).color }">
               {{ getCryptoConfig(crypto.symbol).icon }}
             </span>
             <div class="crypto-info">
-              <div class="crypto-symbol">{{ crypto.symbol }}</div>
               <div class="crypto-name">{{ crypto.name }}</div>
+              <div class="crypto-symbol">{{ crypto.symbol }}</div>
             </div>
           </button>
         </div>
         
+        <!-- Navigation droite -->
         <button 
           class="nav-arrow right" 
           @click="scrollRight"
@@ -83,7 +110,7 @@
             <button
               v-for="range in timeRanges"
               :key="range"
-              @click="timeRange = range"
+              @click="changeTimeWindow(range);"
               :class="['range-btn', { active: timeRange === range }]"
               :style="timeRange === range ? { background: currentConfig.color } : {}"
             >
@@ -135,7 +162,7 @@
               </svg>
               Dernière MAJ
             </div>
-            <div class="stat-value">À l'instant</div>
+            <div class="stat-value">{{ minutesSinceUpdate }} minutes</div>
           </div>
         </div>
 
@@ -176,14 +203,14 @@ export default {
     return {
       store: store,
       CRYPTO_CONFIG: {
-        'BTC': { color: '#f7931a', icon: '₿' },
-        'ETH': { color: '#627eea', icon: 'Ξ' },
-        'ADA': { color: '#0033ad', icon: '₳' },
-        'SOL': { color: '#00d4aa', icon: '◎' },
-        'DOT': { color: '#e6007a', icon: '●' },
-        'XRP': { color: '#00561b', icon: 'X' },
-        'USDT': { color: '#26a17b', icon: '₮' },
-        'BNB': { color: '#f3ba2f', icon: 'B' }
+        'BTC':  { color: 'hsl(33, 93%, 54%)',  icon: '₿' },
+        'ETH':  { color: 'hsl(227, 75%, 65%)', icon: 'Ξ' },
+        'ADA':  { color: 'hsl(222, 100%, 34%)', icon: '₳' },
+        'SOL':  { color: 'hsl(168, 100%, 42%)', icon: '◎' },
+        'DOT':  { color: 'hsl(328, 100%, 45%)', icon: '●' },
+        'XRP':  { color: 'hsl(139, 100%, 17%)', icon: 'X' },
+        'USDT': { color: 'hsl(162, 62%, 39%)',  icon: '₮' },
+        'BNB':  { color: 'hsl(43, 90%, 57%)',  icon: 'B' }
       },
       cryptoList: [],
       selectedCrypto: null,
@@ -194,30 +221,49 @@ export default {
       charts: {},
       scrollPosition: 0,
       maxScroll: 0,
-      activeCryptoBtn: null
+      activeCryptoBtn: null,
+      searchQuery: ''
     };
   },
   computed: {
+    filteredCryptoList() {
+      if (!this.searchQuery) return this.cryptoList;
+      
+      const query = this.searchQuery.toLowerCase();
+      return this.cryptoList.filter(crypto => 
+        crypto.name.toLowerCase().includes(query) || 
+        crypto.symbol.toLowerCase().includes(query)
+      );
+    },
     currentConfig() {
       return this.selectedCrypto ? this.getCryptoConfig(this.selectedCrypto.symbol) : { color: '#3b82f6', icon: '?' };
     },
     currentPrice() {
-      return this.cryptoData[this.cryptoData.length - 1]?.prixUSD || 0;
+      return this.cryptoData[0]?.prixUSD || 0;
     },
     currentVolume() {
-      return this.cryptoData[this.cryptoData.length - 1]?.volumeEchange || 0;
+      return this.cryptoData[0]?.volumeEchange || 0;
     },
     currentStock() {
-      return this.cryptoData[this.cryptoData.length - 1]?.stock || 0;
+      return this.cryptoData[0]?.stock || 0;
     },
     currentVariation() {
-      return this.cryptoData[this.cryptoData.length - 1]?.variation || 0;
+      return this.cryptoData[0]?.variation || 0;
     },
     priceChange() {
       if (this.cryptoData.length < 2) return 0;
-      const first = this.cryptoData[0].prixUSD;
-      const last = this.cryptoData[this.cryptoData.length - 1].prixUSD;
+      const last = this.cryptoData[0].prixUSD;
+      const first = this.cryptoData[this.cryptoData.length - 1].prixUSD;
       return ((last - first) / first) * 100;
+    },
+    minutesSinceUpdate() {
+      if (!this.cryptoData || this.cryptoData.length === 0) return 0;
+      const lastData = this.cryptoData[0];
+      const updateTime = new Date(lastData.timestamp);
+      const now = new Date();
+      const diffInMs = now - updateTime;
+      const diffInMinutes = Math.floor(diffInMs / (1000 * 60));
+      return diffInMinutes > 0 ? diffInMinutes : 0;
     }
   },
   methods: {
@@ -237,15 +283,24 @@ export default {
       return `hsl(${h}, 70%, 60%)`;
     },
 
-    getCryptoButtonStyle(crypto) {
+     getCryptoButtonStyle(crypto) {
       const config = this.getCryptoConfig(crypto.symbol);
-      const isActive = this.selectedCrypto?.symbol === crypto.symbol;
+      const isActive = this.selectedCrypto?.name === crypto.name;
+      
+      if (isActive) {
+        // Convertir la couleur HSL en format avec alpha
+        const colorWithAlpha = this.applyAlpha(config.color, '0.33');
+        const colorWithAlpha2 = this.applyAlpha(config.color, '0.22');
+        
+        return {
+          background: `linear-gradient(135deg, ${colorWithAlpha}, ${colorWithAlpha2})`,
+          borderColor: config.color
+        };
+      }
       
       return {
-        background: isActive ? 
-          `linear-gradient(135deg, ${config.color}33, ${config.color}22)` : 
-          'rgba(51, 65, 85, 0.5)',
-        borderColor: isActive ? config.color : 'transparent'
+        background: 'rgba(51, 65, 85, 0.5)',
+        borderColor: 'transparent'
       };
     },
 
@@ -262,9 +317,8 @@ export default {
 
     async selectCrypto(crypto) {
       this.selectedCrypto = crypto;
-      await this.loadCryptoData();
+      await this.changeTimeWindow(this.timeRange);
       
-      // Garder le bouton sélectionné visible
       this.$nextTick(() => {
         if (this.activeCryptoBtn) {
           this.activeCryptoBtn.scrollIntoView({
@@ -300,7 +354,7 @@ export default {
 
     async loadCryptoList() {
       try {
-        const response = await fetch('https://localhost:32080/getAllCryptoNames', {
+        const response = await fetch('https://localhost:32080/getAllCryptoNamesAndSymbol', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${store.token}`, 
@@ -310,7 +364,7 @@ export default {
         
         if (response.ok) {
           const names = await response.json();
-          this.cryptoList = names.map(name => ({ symbol: name, name }));
+          this.cryptoList = names.map(info => ({symbol: info[1], name: info[0], info}));
           if (this.cryptoList.length > 0) {
             this.selectedCrypto = this.cryptoList[0];
             this.$forceUpdate();
@@ -322,15 +376,22 @@ export default {
       }
     },
 
-    async loadCryptoData() {
+    async loadCryptoData(date) {
       this.loading = true;
+      if(date){
+        var link='https://localhost:32080/getInfoCrypto/'+this.selectedCrypto.name+"?dateTimestamp="+date
+      }
+      else{
+        var link='https://localhost:32080/getInfoCrypto/'+this.selectedCrypto.name
+      }
       try {
-        const params = new URLSearchParams({ names: this.selectedCrypto.symbol });
-        const response = await fetch(`https://localhost:32080/getInfoCryptoList?${params}`);
+        const response = await fetch(link, {
+          method: 'GET'
+        });
         
         if (response.ok) {
           const data = await response.json();
-          this.cryptoData = data[0] || [];
+          this.cryptoData = data || [];
           this.updateCharts();
         }
       } catch (error) {
@@ -356,16 +417,16 @@ export default {
       if (this.charts.price) this.charts.price.destroy();
 
       const gradient = ctx.getContext('2d').createLinearGradient(0, 0, 0, 300);
-      gradient.addColorStop(0, `${this.currentConfig.color}66`);
-      gradient.addColorStop(1, `${this.currentConfig.color}00`);
+      gradient.addColorStop(0, this.applyAlpha(this.currentConfig.color,'66'));
+      gradient.addColorStop(1,  this.applyAlpha(this.currentConfig.color,'0'));
 
       this.charts.price = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: this.cryptoData.map(d => new Date(d.timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })),
+          labels: this.cryptoData.slice().reverse().map(d => new Date(d.timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })),
           datasets: [{
             label: 'Prix (USD)',
-            data: this.cryptoData.map(d => d.prixUSD),
+            data: this.cryptoData.slice().reverse().map(d => d.prixUSD),
             borderColor: this.currentConfig.color,
             backgroundColor: gradient,
             fill: true,
@@ -402,11 +463,11 @@ export default {
       this.charts.volume = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: this.cryptoData.map(d => new Date(d.timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })),
+          labels: this.cryptoData.slice().reverse().map(d => new Date(d.timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })),
           datasets: [{
             label: 'Volume',
-            data: this.cryptoData.map(d => d.volumeEchange),
-            backgroundColor: `${this.currentConfig.color}cc`,
+            data: this.cryptoData.slice().reverse().map(d => d.volumeEchange),
+            backgroundColor: this.currentConfig.color,
             borderRadius: 4
           }]
         },
@@ -437,10 +498,10 @@ export default {
       this.charts.variation = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: this.cryptoData.map(d => new Date(d.timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })),
+          labels: this.cryptoData.slice().reverse().map(d => new Date(d.timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })),
           datasets: [{
             label: 'Variation (%)',
-            data: this.cryptoData.map(d => d.variation),
+            data: this.cryptoData.slice().reverse().map(d => d.variation),
             borderColor: this.currentConfig.color,
             pointBackgroundColor: this.currentConfig.color,
             pointBorderColor: '#fff',
@@ -476,17 +537,17 @@ export default {
       if (this.charts.stock) this.charts.stock.destroy();
 
       const gradient = ctx.getContext('2d').createLinearGradient(0, 0, 0, 300);
-      gradient.addColorStop(0, '#8b5cf666');
-      gradient.addColorStop(1, '#8b5cf600');
+      gradient.addColorStop(0, this.applyAlpha(this.currentConfig.color,"60"));
+      gradient.addColorStop(1, this.applyAlpha(this.currentConfig.color,"0"));
 
       this.charts.stock = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: this.cryptoData.map(d => new Date(d.timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })),
+          labels: this.cryptoData.slice().reverse().map(d => new Date(d.timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })),
           datasets: [{
             label: 'Stock',
-            data: this.cryptoData.map(d => d.stock),
-            borderColor: '#8b5cf6',
+            data: this.cryptoData.slice().reverse().map(d => d.stock),
+            borderColor: this.currentConfig.color,
             backgroundColor: gradient,
             fill: true,
             tension: 0.4,
@@ -509,13 +570,38 @@ export default {
           }
         }
       });
+    },
+
+    applyAlpha(color, alpha) {
+      if (color.startsWith('hsl')) {
+        return color.replace('hsl', 'hsla').replace(')', `, ${alpha})`);
+      }
+      else{
+        const hexAlpha = Math.round(alpha * 255).toString(16).padStart(2, '0');
+      return `${color}${hexAlpha}`;
+      }
+    },
+
+    async changeTimeWindow(range){
+      this.timeRange = range;
+      const now = Date.now();
+
+      const ranges = {
+        '1h': 60 * 60 * 1000,
+        '24h': 24 * 60 * 60 * 1000,
+        '7j': 7 * 24 * 60 * 60 * 1000,
+        '30j': 30 * 24 * 60 * 60 * 1000,
+        '1an': 365 * 24 * 60 * 60 * 1000
+      };
+
+      const timestampCible = now - ranges[range];
+
+      await this.loadCryptoData(timestampCible);
     }
   },
 
   async mounted() {
     await this.loadCryptoList();
-    
-    // Écouter les événements de scroll pour mettre à jour la position
     this.$nextTick(() => {
       const wrapper = this.$refs.cryptoListWrapper;
       if (wrapper) {
@@ -523,12 +609,22 @@ export default {
         this.updateScrollPosition();
       }
     });
+     const resizeHandler = () => {
+      Object.values(this.charts).forEach(chart => chart?.resize());
+    };
+
+    let timeout;
+    this._debouncedResize = () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(resizeHandler, 150);
+    };
+
+    window.addEventListener('resize', this._debouncedResize);
   },
 
   beforeUnmount() {
     Object.values(this.charts).forEach(chart => chart?.destroy());
-    
-    // Nettoyer l'écouteur de scroll
+    window.removeEventListener('resize', this._debouncedResize);
     const wrapper = this.$refs.cryptoListWrapper;
     if (wrapper) {
       wrapper.removeEventListener('scroll', this.updateScrollPosition);
@@ -536,5 +632,4 @@ export default {
   }
 };
 </script>
-
 <style scoped src="@/assets/detailCrypto.css"></style>

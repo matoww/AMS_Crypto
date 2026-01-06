@@ -18,6 +18,10 @@
           <router-link v-if="userRole==='USER'" to="/details" class="nav-link">
           Informations Crypto
           </router-link>
+
+          <router-link v-if="userRole==='USER'" to="/prevision" class="nav-link">
+          Module Prévision
+        </router-link>
           
           <!-- Affiche "Connexion" si pas connecté -->
           <router-link v-if="!isUserLoggedIn" to="/login" class="nav-link">
@@ -51,6 +55,9 @@
         </router-link>
         <router-link v-if="userRole==='USER'" to="/details" class="mobile-link" @click="mobileMenuOpen = false">
           Informations Crypto
+        </router-link>
+        <router-link v-if="userRole==='USER'" to="/prevision" class="mobile-link" @click="mobileMenuOpen = false">
+          Module Prévision
         </router-link>
         
         <!-- Affiche "Connexion" si pas connecté -->

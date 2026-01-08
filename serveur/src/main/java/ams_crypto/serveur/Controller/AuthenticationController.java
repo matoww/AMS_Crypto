@@ -3,8 +3,12 @@ package ams_crypto.serveur.Controller;
 import org.springframework.web.bind.annotation.RestController;
 
 import ams_crypto.serveur.Model.DTO.Connexion;
+import ams_crypto.serveur.Model.DTO.JwtResponse;
+import ams_crypto.serveur.Model.DTO.RefreshTokenRequest;
 import ams_crypto.serveur.Model.DTO.Register;
+import ams_crypto.serveur.Model.Entity.RefreshToken;
 import ams_crypto.serveur.Model.Entity.Utilisateur;
+import ams_crypto.serveur.Model.Service.RefreshTokenService;
 import ams_crypto.serveur.Model.Service.UtilisateurService;
 import ams_crypto.serveur.Model.Service.Auth.JwtService;
 
@@ -27,6 +31,9 @@ public class AuthenticationController {
     @Autowired
     private UtilisateurService utilisateurService;
 
+    @Autowired
+    private RefreshTokenService refreshTokenService;
+
     @PostMapping("/login")
     public ResponseEntity<java.util.Map<String, Object>> connexion(@RequestBody Connexion connexion) {
         Utilisateur user = utilisateurService.getUtilisateurByEmail(connexion.getEmail());
@@ -36,15 +43,30 @@ public class AuthenticationController {
         }
 
         String token = jwtService.generateToken(user);
-
-        return ResponseEntity.ok(
+        if(refreshTokenService.findByUserId(user.getId()).isEmpty()) {
+            String refreshToken = refreshTokenService.createRefreshToken(user.getId()).getToken();
+            return ResponseEntity.ok(
+                Map.of(
+                    "token", token,
+                    "type", "Bearer",
+                    "role", user.getRole(),
+                    "userName", user.getNomUtilisateur(),
+                    "refreshToken", refreshToken
+                )
+            );
+        }
+        else {
+            String refreshToken = refreshTokenService.findByUserId(user.getId()).get().getToken();
+            return ResponseEntity.ok(
             Map.of(
                 "token", token,
                 "type", "Bearer",
                 "role", user.getRole(),
-                "userName", user.getNomUtilisateur()
-            )
-        );
+                "userName", user.getNomUtilisateur(),
+                "refreshToken", refreshToken
+                )
+            );
+        }
     }
     
     @PostMapping("/register")
@@ -55,5 +77,18 @@ public class AuthenticationController {
         newUser.setMotDePasse(register.getMotDePasse());
         utilisateurService.saveUtilisateur(newUser);
         return "User registered successfully";
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<?> refreshToken(@RequestBody RefreshTokenRequest token) {
+        // 1. On récupère et vérifie le token (Logique métier)
+        // On obtient ici directement l'entité RefreshToken (ou une exception)
+        RefreshToken refreshToken = refreshTokenService.findByToken(token.getRefreshToken())
+                .map(tokenEntity -> refreshTokenService.verifyExpiration(tokenEntity))
+                .orElseThrow(() -> new RuntimeException("Refresh token non valide ou expiré"));
+
+        String accessToken = jwtService.generateToken(refreshToken.getUtilisateur());
+
+        return ResponseEntity.ok(new JwtResponse(accessToken, token.getRefreshToken()));
     }
 }

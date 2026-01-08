@@ -9,18 +9,21 @@ export const store = reactive({
   refreshToken: savedUser ? savedUser.refreshToken : null,
 
   setInfo(role, token, refreshToken, userName) {
-        this.isLoggedIn = true;
-        this.token = token;
-        this.refreshToken = refreshToken;
-        this.userName = userName;
-        this.role = role;
+    this.isLoggedIn = true;
+    this.token = token;
+    this.refreshToken = refreshToken;
+    this.userName = userName;
+    this.role = role;
 
-        localStorage.setItem('isLoggedIn', true)
-        localStorage.setItem('token', token);
-        localStorage.setItem('refreshToken', refreshToken);
-        localStorage.setItem('userName', userName);
-        localStorage.setItem('role', role);
-    },
+    const userToSave = {
+      isLoggedIn: true,
+      role: role,
+      token: token,
+      username: userName,
+      refreshToken: refreshToken
+    };
+    localStorage.setItem('user', JSON.stringify(userToSave));
+  },
 
   // Fonction de déconnexion
   logout() {

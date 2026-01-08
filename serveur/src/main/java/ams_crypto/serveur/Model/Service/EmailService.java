@@ -15,7 +15,7 @@ public class EmailService {
     @Autowired
     private JavaMailSender mailSender;
     
-    @Value("${app.frontend.url:http://localhost:5173}")
+    @Value("${app.frontend.url:http://localhost:30080}")
     private String frontendUrl;
     
     @Value("${spring.mail.username:noreply@cryptovault.com}")

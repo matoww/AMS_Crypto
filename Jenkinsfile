@@ -1,12 +1,10 @@
 pipeline {
-    agent none
+    agent any
 
     environment {
         REGISTRY = "docker.io/matow648"
         IMAGE_NAME = "python-coincap"
         IMAGE_TAG = "${BUILD_NUMBER}"
-        // Configuration SonarQube
-        SCANNER_HOME = tool 'SonarScanner' 
     }
 
     stages {
@@ -25,6 +23,8 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
+                def scannerHome = tool 'SonarScanner'
+                
                 withSonarQubeEnv('SonarQube') {
                     sh "${SCANNER_HOME}/bin/sonar-scanner \
                         -Dsonar.projectKey=Crypto-Collecteur \

@@ -1,1 +1,4 @@
-requests pytest pytest-cov
+requests
+pytest
+pytest-cov
+requests-mock

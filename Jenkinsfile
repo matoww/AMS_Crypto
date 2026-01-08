@@ -6,6 +6,7 @@ pipeline {
         IMAGE_NAME = "vue-crypto"
         IMAGE_TAG = "${BUILD_NUMBER}"
     }
+    
     tools {
         nodejs 'NodeJs25' 
     }
@@ -20,11 +21,29 @@ pipeline {
             }
         }
 
-        stage('Docker Build') {
+        stage('SonarQube Analysis') {
             steps {
                 script {
-                    sh 'docker build -t $REGISTRY/$IMAGE_NAME:$IMAGE_TAG .'
+                    // On récupère le chemin du scanner configuré dans Jenkins
+                    def scannerHome = tool 'SonarScanner'
+                    
+                    dir('vue-crypto') {
+                        withSonarQubeEnv('SonarQube') {
+                            sh "${scannerHome}/bin/sonar-scanner \
+                                -Dsonar.projectKey=Crypto-Front \
+                                -Dsonar.projectName='Crypto-Front' \
+                                -Dsonar.sources=src \
+                                -Dsonar.language=js \
+                                -Dsonar.exclusions=node_modules/**,dist/**"
+                        }
+                    }
                 }
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t $REGISTRY/$IMAGE_NAME:$IMAGE_TAG .'
             }
         }
 

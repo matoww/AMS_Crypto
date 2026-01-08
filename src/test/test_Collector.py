@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import patch, MagicMock
-from Collector import get_coincap_data, get_backend_jwt, submit_to_backend
+from src.Collector import get_coincap_data, get_backend_jwt, submit_to_backend
 
 @patch('requests.get')
 def test_get_coincap_data_success(mock_get):

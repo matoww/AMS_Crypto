@@ -48,9 +48,9 @@ pipeline {
 
         stage('Deploy to Kubernetes') {
             steps {
-                withKubeConfig([credentialsId: 'kubeconfig']) { [cite: 5]
-                    sh "sed -i 's|IMAGE_TAG|${IMAGE_TAG}|g' k8s/deployment.yaml" [cite: 4]
-                    sh 'kubectl apply -f k8s/deployment.yaml' [cite: 5]
+                withKubeConfig([credentialsId: 'kubeconfig']) {
+                    sh "sed -i 's|IMAGE_TAG|${IMAGE_TAG}|g' k8s/deployment.yaml" 
+                    sh 'kubectl apply -f k8s/deployment.yaml'
                 }
             }
         }

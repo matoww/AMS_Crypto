@@ -40,7 +40,7 @@ pipeline {
                 script {
                     docker.withRegistry('https://index.docker.io/v1/', 'dockerhub-creds') {
                         def appImage = docker.build("${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}")
-                        appImage.push() [cite: 2, 3]
+                        appImage.push()
                     }
                 }
             }

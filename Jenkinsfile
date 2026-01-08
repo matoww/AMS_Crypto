@@ -34,7 +34,7 @@ pipeline {
                                 -Dsonar.projectName='Crypto-Front' \
                                 -Dsonar.sources=src \
                                 -Dsonar.language=js \
-                                -Dsonar.exclusions=node_modules/**,dist/**"
+                                -Dsonar.exclusions='node_modules/**, dist/**, public/**, *.json, *.config.js'"
                         }
                     }
                 }

@@ -23,13 +23,15 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                def scannerHome = tool 'SonarScanner'
-                
-                withSonarQubeEnv('SonarQube') {
-                    sh "${SCANNER_HOME}/bin/sonar-scanner \
-                        -Dsonar.projectKey=Crypto-Collecteur \
-                        -Dsonar.sources=src \
-                        -Dsonar.python.coverage.reportPaths=coverage.xml"
+                script{
+                    def scannerHome = tool 'SonarScanner'
+
+                    withSonarQubeEnv('SonarQube') {
+                        sh "${SCANNER_HOME}/bin/sonar-scanner \
+                            -Dsonar.projectKey=Crypto-Collecteur \
+                            -Dsonar.sources=src \
+                            -Dsonar.python.coverage.reportPaths=coverage.xml"
+                    }
                 }
             }
         }

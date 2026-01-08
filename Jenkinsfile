@@ -27,7 +27,7 @@ pipeline {
                     def scannerHome = tool 'SonarScanner'
 
                     withSonarQubeEnv('SonarQube') {
-                        sh "${SCANNER_HOME}/bin/sonar-scanner \
+                        sh "${scannerHome}/bin/sonar-scanner \
                             -Dsonar.projectKey=Crypto-Collecteur \
                             -Dsonar.sources=src \
                             -Dsonar.python.coverage.reportPaths=coverage.xml"

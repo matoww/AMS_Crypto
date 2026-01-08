@@ -34,8 +34,8 @@ pipeline {
                     withSonarQubeEnv('SonarQube') {
                         withMaven(maven: 'M3') {
                             sh "mvn sonar:sonar \
-                                -Dsonar.projectKey=serveur-api-crypto \
-                                -Dsonar.projectName='Serveur API Crypto' \
+                                -Dsonar.projectKey=Crypto-serveur \
+                                -Dsonar.projectName='Crypto-serveur' \
                                 -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml"
                         }
                     }
@@ -51,7 +51,7 @@ pipeline {
                 }
             }
         }
-        
+
         stage('Build JAR') {
             steps {
                 dir('serveur') {

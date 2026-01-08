@@ -24,6 +24,7 @@ public class JwtService {
         return Jwts.builder()
                 .setSubject(utilisateur.getNomUtilisateur())
                 .claim("role", utilisateur.getRole())
+                .claim("userId", utilisateur.getId())
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + expirationMs))
                 .signWith(key)

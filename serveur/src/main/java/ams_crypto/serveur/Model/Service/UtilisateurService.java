@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import ams_crypto.serveur.Model.Entity.Portefeuille;
 import ams_crypto.serveur.Model.Entity.Utilisateur;
 import ams_crypto.serveur.Model.Repository.UtilisateurRepository;
 
@@ -29,8 +30,12 @@ public class UtilisateurService {
     }
 
     public Utilisateur saveUtilisateur(Utilisateur utilisateur) {
+        Portefeuille portefeuille=new Portefeuille();
+        portefeuille.setUtilisateur(utilisateur);
+        portefeuille.setSolde(0.0);
         utilisateur.setMotDePasse(passwordEncoder.encode(utilisateur.getMotDePasse()));
         utilisateur.setRole("USER");
+        utilisateur.setPortefeuille(portefeuille);
         return utilisateurRepository.save(utilisateur);
     }
 

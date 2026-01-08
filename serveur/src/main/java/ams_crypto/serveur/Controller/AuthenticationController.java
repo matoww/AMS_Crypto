@@ -41,7 +41,8 @@ public class AuthenticationController {
             Map.of(
                 "token", token,
                 "type", "Bearer",
-                "role", user.getRole()
+                "role", user.getRole(),
+                "userName", user.getNomUtilisateur()
             )
         );
     }

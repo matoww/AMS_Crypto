@@ -20,11 +20,38 @@ pipeline {
             steps {
                 dir('serveur') {
                     withMaven(maven: 'M3'){
+                        // JaCoCo générera le rapport ici pendant les tests
                         sh 'mvn test'
                     }
                 }
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                dir('serveur') {
+                    // "SonarQube" doit correspondre au nom configuré dans Jenkins
+                    withSonarQubeEnv('SonarQube') {
+                        withMaven(maven: 'M3') {
+                            sh "mvn sonar:sonar \
+                                -Dsonar.projectKey=serveur-api-crypto \
+                                -Dsonar.projectName='Serveur API Crypto' \
+                                -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml"
+                        }
+                    }
+                }
+            }
+        }
+
+        stage("Quality Gate") {
+            steps {
+                // Optionnel : met le pipeline en pause en attendant le verdict de SonarQube
+                timeout(time: 1, unit: 'HOURS') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+        
         stage('Build JAR') {
             steps {
                 dir('serveur') {

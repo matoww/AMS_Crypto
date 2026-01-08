@@ -14,8 +14,8 @@
   border-bottom: 1px solid rgba(71, 85, 105, 0.5);
   padding: 1rem;
   position: sticky;
-  top: 0;
-  z-index: 1000;
+  top: 60px; /* CORRIGÉ: Espace pour la navbar */
+  z-index: 100; /* CORRIGÉ: z-index inférieur à la navbar */
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
@@ -477,4 +477,49 @@
     width: 16px;
     height: 16px;
   }
+}
+.favori-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  background: rgba(51, 65, 85, 0.5);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 1rem;
+}
+
+.favori-btn:hover {
+  background: rgba(251, 191, 36, 0.15);
+  border-color: #fbbf24;
+  color: #fbbf24;
+  transform: scale(1.05);
+}
+
+.favori-btn.is-favori {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: #fbbf24;
+  color: #fbbf24;
+}
+
+.favori-btn.is-favori:hover {
+  background: rgba(251, 191, 36, 0.3);
+}
+
+/* Ajuster le layout du header pour inclure le bouton */
+.price-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.crypto-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }

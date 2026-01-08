@@ -146,7 +146,7 @@ export default {
                 if (response.ok) {
                     this.message = "Connexion réussie !";
                     const infoConnexion= await response.json()
-                    store.setInfo(infoConnexion.role, infoConnexion.token)
+                    store.setInfo(infoConnexion.role, infoConnexion.token, infoConnexion.userName)
                     setTimeout(() => {
                         this.$router.push('/');
                     }, 500);

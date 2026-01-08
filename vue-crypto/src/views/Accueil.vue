@@ -97,10 +97,6 @@
               }"
             ></div>
           </div>
-
-          <button class="crypto-details-btn" :style="{ borderColor: crypto.color, color: crypto.color }">
-            Voir les détails
-          </button>
         </div>
       </div>
     </section>

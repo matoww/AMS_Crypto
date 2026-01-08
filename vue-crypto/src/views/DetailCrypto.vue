@@ -82,6 +82,20 @@
         <div class="stats-header">
           <div class="price-section">
             <div class="crypto-title">
+              <!-- Bouton Favori -->
+              <button 
+                @click="toggleFavori" 
+                class="favori-btn"
+                :class="{ 'is-favori': isFavori }"
+                :title="isFavori ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+              >
+                <svg v-if="isFavori" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </button>
               <span class="title-icon" :style="{ color: currentConfig.color }">
                 {{ currentConfig.icon }}
               </span>
@@ -201,6 +215,7 @@ export default {
   name: 'CryptoDetails',
   data() {
     return {
+      isFavori: false,
       store: store,
       CRYPTO_CONFIG: {
         'BTC':  { color: 'hsl(33, 93%, 54%)',  icon: '₿' },
@@ -317,6 +332,7 @@ export default {
 
     async selectCrypto(crypto) {
       this.selectedCrypto = crypto;
+      await this.checkFavori();
       await this.changeTimeWindow(this.timeRange);
       
       this.$nextTick(() => {
@@ -351,7 +367,51 @@ export default {
         this.maxScroll = wrapper.scrollWidth - wrapper.clientWidth;
       }
     },
+    async toggleFavori() {
+      if (!this.selectedCrypto) return;
+      
+      try {
+        const response = await fetch('https://localhost:32080/favoris/toggle', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${this.store.token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ cryptoName: this.selectedCrypto.name })
+        });
+        
+        if (response.ok) {
+          const data = await response.json();
+          this.isFavori = data.isFavori;
+        }
+      } catch (error) {
+        console.error('Erreur toggle favori:', error);
+      }
+    },
 
+    async checkFavori() {
+      if (!this.selectedCrypto) {
+        this.isFavori = false;
+        return;
+      }
+      
+      try {
+        const response = await fetch(`https://localhost:32080/favoris/check/${this.selectedCrypto.name}`, {
+          headers: {
+            'Authorization': `Bearer ${this.store.token}`,
+            'Content-Type': 'application/json'
+          }
+        });
+        
+        if (response.ok) {
+          const data = await response.json();
+          this.isFavori = data.isFavori;
+        }
+      } catch (error) {
+        console.error('Erreur check favori:', error);
+        this.isFavori = false;
+      }
+    },
     async loadCryptoList() {
       try {
         const response = await fetch('https://localhost:32080/getAllCryptoNamesAndSymbol', {

@@ -6,6 +6,9 @@ import ConnexionView from '@/views/Connexion.vue'
 import AccueilView from '@/views/Accueil.vue'
 import CryptoDetails from '@/views/DetailCrypto.vue'
 import PredictionView from '@/views/Previsions.vue'
+import PortefeuilleView from '@/views/Portefeuille.vue'
+import ComparaisonView from '@/views/Comparaison.vue'
+import TableauBordView from '@/views/TableauBord.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -35,6 +38,21 @@ const router = createRouter({
       path: '/prevision',
       name: 'prevision',
       component: PredictionView
+    },
+    {
+      path: '/portefeuille',
+      name: 'portefeuille',
+      component: PortefeuilleView
+    },
+    {
+      path: '/comparaison',
+      name: 'Comparaison',
+      component: ComparaisonView
+    },
+    {
+      path: '/tableau-bord',
+      name: 'TableauBord',
+      component: TableauBordView
     }
   ]
 })

@@ -56,7 +56,14 @@ pipeline {
             steps {
                 dir('serveur') {
                     withCredentials([string(credentialsId: 'snyk-token', variable: 'SNYK_TOKEN')]) {
-                        sh 'docker run --rm -v $(pwd):/app -w /app -e SNYK_TOKEN=${SNYK_TOKEN} snyk/snyk:maven snyk test'
+                        sh '''
+                            # 1. Télécharger le binaire Snyk (plus fiable que Docker ici)
+                            curl -Lo snyk https://static.snyk.io/cli/latest/snyk-linux
+                            chmod +x snyk
+                            
+                            # 2. Exécuter le test avec le token
+                            ./snyk test --token=$SNYK_TOKEN
+                        '''
                     }
                 }
             }

@@ -29,7 +29,7 @@ pipeline {
                     sh "${SCANNER_HOME}/bin/sonar-scanner \
                         -Dsonar.projectKey=Crypto-Collecteur \
                         -Dsonar.sources=src \
-                        -Dsonar.python.coverage.reportPaths=coverage.xml
+                        -Dsonar.python.coverage.reportPaths=coverage.xml \
                         -Dsonar.host.url=http://sonarqube-service:9000"
                 }
             }

@@ -9,6 +9,8 @@ import PredictionView from '@/views/Previsions.vue'
 import PortefeuilleView from '@/views/Portefeuille.vue'
 import ComparaisonView from '@/views/Comparaison.vue'
 import TableauBordView from '@/views/TableauBord.vue'
+import MotDePasseOublie from '@/views/MotDePasseOublie.vue'
+import ResetPassword from '@/views/ResetPassword.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -53,6 +55,16 @@ const router = createRouter({
       path: '/tableau-bord',
       name: 'TableauBord',
       component: TableauBordView
+    },
+    {
+      path: '/mot-de-passe-oublie',
+      name: 'MotDePasseOublie',
+      component: MotDePasseOublie
+    },
+    {
+      path: '/reset-password',
+      name: 'ResetPassword',
+      component: ResetPassword
     }
   ]
 })

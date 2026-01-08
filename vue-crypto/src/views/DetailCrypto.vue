@@ -210,6 +210,7 @@
 <script>
 import Chart from 'chart.js/auto';
 import {store} from '@/store.js'
+import apiFetch from '@/WrapperAppelApi';
 
 export default {
   name: 'CryptoDetails',
@@ -371,7 +372,7 @@ export default {
       if (!this.selectedCrypto) return;
       
       try {
-        const response = await fetch('https://localhost:32080/favoris/toggle', {
+        const response = await apiFetch('https://localhost:32080/favoris/toggle', {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${this.store.token}`,
@@ -396,7 +397,7 @@ export default {
       }
       
       try {
-        const response = await fetch(`https://localhost:32080/favoris/check/${this.selectedCrypto.name}`, {
+        const response = await apiFetch(`https://localhost:32080/favoris/check/${this.selectedCrypto.name}`, {
           headers: {
             'Authorization': `Bearer ${this.store.token}`,
             'Content-Type': 'application/json'
@@ -414,7 +415,7 @@ export default {
     },
     async loadCryptoList() {
       try {
-        const response = await fetch('https://localhost:32080/getAllCryptoNamesAndSymbol', {
+        const response = await apiFetch('https://localhost:32080/getAllCryptoNamesAndSymbol', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${store.token}`, 
@@ -427,6 +428,7 @@ export default {
           this.cryptoList = names.map(info => ({symbol: info[1], name: info[0], info}));
           if (this.cryptoList.length > 0) {
             this.selectedCrypto = this.cryptoList[0];
+            await this.checkFavori();
             this.$forceUpdate();
             await this.loadCryptoData();
           }
@@ -445,7 +447,7 @@ export default {
         var link='https://localhost:32080/getInfoCrypto/'+this.selectedCrypto.name
       }
       try {
-        const response = await fetch(link, {
+        const response = await apiFetch(link, {
           method: 'GET'
         });
         

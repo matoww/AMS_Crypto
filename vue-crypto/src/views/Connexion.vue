@@ -83,11 +83,7 @@
 
                     <!-- Remember & Forgot -->
                     <div class="options">
-                        <label class="remember-me">
-                            <input type="checkbox" v-model="rememberMe">
-                            <span>Se souvenir de moi</span>
-                        </label>
-                        <a href="#" class="forgot-link">Mot de passe oublié?</a>
+                        <router-link to="/mot-de-passe-oublie" class="forgot-link">Mot de passe oublié?</router-link>
                     </div>
 
                     <!-- Bouton de connexion -->
@@ -146,9 +142,9 @@ export default {
                 if (response.ok) {
                     this.message = "Connexion réussie !";
                     const infoConnexion= await response.json()
-                    store.setInfo(infoConnexion.role, infoConnexion.token, infoConnexion.userName)
+                    store.setInfo(infoConnexion.role, infoConnexion.token, infoConnexion.refreshToken, infoConnexion.userName)
                     setTimeout(() => {
-                        this.$router.push('/');
+                        this.$router.push('/details');
                     }, 500);
                 } else {
                     this.message = "Mauvais mot de passe/email";

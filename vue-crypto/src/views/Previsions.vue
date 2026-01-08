@@ -289,6 +289,7 @@
 <script>
 import Chart from 'chart.js/auto';
 import { store } from '@/store.js';
+import apiFetch from '@/WrapperAppelApi';
 
 export default {
   name: 'PredictionView',
@@ -436,7 +437,7 @@ export default {
 
     async loadCryptoList() {
       try {
-        const response = await fetch('https://localhost:32080/getAllCryptoNamesAndSymbol', {
+        const response = await apiFetch('https://localhost:32080/getAllCryptoNamesAndSymbol', {
           headers: { 'Authorization': `Bearer ${store.token}` }
         });
         if (response.ok) {
@@ -481,7 +482,7 @@ export default {
         const horizon = parseInt(this.predictionHorizon);
         
         // Récupérer les données historiques
-        const histResponse = await fetch(
+        const histResponse = await apiFetch(
           `https://localhost:32080/getInfoCrypto/${this.selectedCrypto.name}?dateTimestamp=${timestamp}`
         );
         if (histResponse.ok) {
@@ -492,7 +493,7 @@ export default {
         }
 
         // Récupérer les prévisions du backend
-        const predResponse = await fetch(
+        const predResponse = await apiFetch(
           `https://localhost:32080/getPrediction/${this.selectedCrypto.name}?` +
           `smaPeriod=${smaPeriod}&emaPeriod=${emaPeriod}&` +
           `horizon=${horizon}&dateTimestamp=${timestamp}`,

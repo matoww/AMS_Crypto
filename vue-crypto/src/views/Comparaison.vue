@@ -284,6 +284,7 @@
 <script>
 import Chart from 'chart.js/auto';
 import { store } from '@/store.js';
+import apiFetch from '@/WrapperAppelApi';
 
 export default {
   name: 'ComparaisonView',
@@ -355,7 +356,7 @@ export default {
 
     async loadCryptoList() {
       try {
-        const response = await fetch('https://localhost:32080/getAllCryptoNamesAndSymbol', {
+        const response = await apiFetch('https://localhost:32080/getAllCryptoNamesAndSymbol', {
           headers: {
             'Authorization': `Bearer ${this.store.token}`,
             'Content-Type': 'application/json'
@@ -378,7 +379,7 @@ export default {
       this.crypto1Symbol = crypto?.symbol || '';
       
       try {
-        const response = await fetch(`https://localhost:32080/getInfoCrypto/${this.crypto1Name}?limit=24`, {
+        const response = await apiFetch(`https://localhost:32080/getInfoCrypto/${this.crypto1Name}?limit=24`, {
           headers: {
             'Authorization': `Bearer ${this.store.token}`,
             'Content-Type': 'application/json'
@@ -387,7 +388,10 @@ export default {
         if (response.ok) {
           this.crypto1History = await response.json();
           this.crypto1Data = this.crypto1History[0] || null;
-          this.updateChart();
+          // Attendre le prochain tick pour que le DOM soit prêt
+          this.$nextTick(() => {
+            this.updateChart();
+          });
         }
       } catch (error) {
         console.error('Erreur chargement crypto 1:', error);
@@ -404,7 +408,7 @@ export default {
       this.crypto2Symbol = crypto?.symbol || '';
       
       try {
-        const response = await fetch(`https://localhost:32080/getInfoCrypto/${this.crypto2Name}?limit=24`, {
+        const response = await apiFetch(`https://localhost:32080/getInfoCrypto/${this.crypto2Name}?limit=24`, {
           headers: {
             'Authorization': `Bearer ${this.store.token}`,
             'Content-Type': 'application/json'
@@ -413,7 +417,10 @@ export default {
         if (response.ok) {
           this.crypto2History = await response.json();
           this.crypto2Data = this.crypto2History[0] || null;
-          this.updateChart();
+          // Attendre le prochain tick pour que le DOM soit prêt
+          this.$nextTick(() => {
+            this.updateChart();
+          });
         }
       } catch (error) {
         console.error('Erreur chargement crypto 2:', error);
@@ -423,10 +430,16 @@ export default {
     },
 
     updateChart() {
+      // Vérifier qu'on a les deux historiques
       if (!this.crypto1History.length || !this.crypto2History.length) return;
       
+      // Attendre que le canvas soit rendu (v-if sur comparison-content)
       const ctx = this.$refs.comparisonChart?.getContext('2d');
-      if (!ctx) return;
+      if (!ctx) {
+        // Si le canvas n'est pas encore disponible, réessayer après un court délai
+        setTimeout(() => this.updateChart(), 100);
+        return;
+      }
 
       if (this.chart) {
         this.chart.destroy();

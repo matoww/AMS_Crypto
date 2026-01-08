@@ -412,6 +412,7 @@
 
 <script>
 import { store } from '@/store.js';
+import apiFetch from '@/WrapperAppelApi';
 
 export default {
   name: 'PortefeuilleView',
@@ -631,7 +632,7 @@ export default {
     async loadPortefeuille() {
       this.loadingPortefeuille = true;
       try {
-        const response = await fetch('https://localhost:32080/getPortefeuille', {
+        const response = await apiFetch('https://localhost:32080/getPortefeuille', {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${this.store.token}`,
@@ -654,7 +655,7 @@ export default {
     async loadActifs() {
       this.loadingActifs = true;
       try {
-        const response = await fetch('https://localhost:32080/getActif', {
+        const response = await apiFetch('https://localhost:32080/getActif', {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${this.store.token}`,
@@ -676,7 +677,7 @@ export default {
     async loadTransactions() {
       this.loadingTransactions = true;
       try {
-        const response = await fetch('https://localhost:32080/getAllTransactions', {
+        const response = await apiFetch('https://localhost:32080/getAllTransactions', {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${this.store.token}`,
@@ -696,7 +697,7 @@ export default {
 
     async loadCryptoList() {
       try {
-        const response = await fetch('https://localhost:32080/getAllCryptoNamesAndSymbol', {
+        const response = await apiFetch('https://localhost:32080/getAllCryptoNamesAndSymbol', {
           method: 'GET',
           headers: {
             'Authorization': `Bearer ${this.store.token}`,
@@ -721,7 +722,7 @@ export default {
 
       for (const name of cryptoNames) {
         try {
-          const response = await fetch(`https://localhost:32080/getInfoCrypto/${name}?limit=1`, {
+          const response = await apiFetch(`https://localhost:32080/getInfoCrypto/${name}?limit=1`, {
             method: 'GET',
             headers: {
               'Authorization': `Bearer ${this.store.token}`,
@@ -753,7 +754,7 @@ export default {
       }
 
       try {
-        const response = await fetch(
+        const response = await apiFetch(
           `https://localhost:32080/getInfoCrypto/${this.transactionForm.cryptoMonnaieName}?limit=1`,
           {
             method: 'GET',
@@ -785,7 +786,7 @@ export default {
       this.transactionSuccess = false;
 
       try {
-        const response = await fetch('https://localhost:32080/newTransaction', {
+        const response = await apiFetch('https://localhost:32080/newTransaction', {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${this.store.token}`,

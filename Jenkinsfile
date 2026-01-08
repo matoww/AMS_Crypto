@@ -55,9 +55,7 @@ pipeline {
         stage('Snyk Security Scan') {
             steps {
                 dir('serveur') {
-                    // On récupère le secret 'snyk-token' enregistré à l'étape 2
                     withCredentials([string(credentialsId: 'snyk-token', variable: 'SNYK_TOKEN')]) {
-                        // On lance Snyk via Docker. Il va scanner le pom.xml dans le dossier courant.
                         sh 'docker run --rm -v $(pwd):/app -w /app -e SNYK_TOKEN=${SNYK_TOKEN} snyk/snyk:maven snyk test'
                     }
                 }
@@ -111,12 +109,8 @@ pipeline {
         stage('Performance & Scalability (k6)') {
             steps {
                 script {
-                    // 1. On attend que Kubernetes ait fini de démarrer les nouveaux Pods
                     echo "Waiting for pods to be ready..."
                     sh "kubectl rollout status deployment/serveur-api-crypto-deployment --timeout=90s"
-                    
-                    // 2. On lance k6 en utilisant l'image Docker officielle
-                    // On monte le dossier local 'tests' dans le conteneur k6
                     sh """
                     docker run --rm -i \
                         -v ${WORKSPACE}/tests:/tests \
@@ -129,13 +123,11 @@ pipeline {
         stage('Dynamic Security Test (ZAP)') {
             steps {
                 script {
-                    // Utilisation de l'image Docker officielle de ZAP
                     sh 'docker run --rm -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://host.docker.internal:32080 -r report.html'
                 }
             }
             post {
                 always {
-                    // On archive le rapport pour pouvoir le consulter dans Jenkins
                     archiveArtifacts artifacts: 'report.html', fingerprint: true
                 }
             }

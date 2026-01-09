@@ -77,18 +77,23 @@ pipeline {
         stage('Dynamic Security Test (ZAP) - Frontend') {
             steps {
                 script {
-                    sh '''
-                        docker run --rm -u root \
-                        -v $(pwd):/zap/wrk:rw \
+                    // On récupère l'UID et le GID de l'utilisateur Jenkins actuel
+                    def userId = sh(script: "id -u", returnStdout: true).trim()
+                    def groupId = sh(script: "id -g", returnStdout: true).trim()
+
+                    sh """
+                        docker run --rm \
+                        -u ${userId}:${groupId} \
+                        -v \$(pwd):/zap/wrk:rw \
                         -t ghcr.io/zaproxy/zaproxy:stable \
                         zap-baseline.py -t http://host.docker.internal:30080 \
                         -r report.html || true
-                    '''
+                    """
                 }
             }
             post {
                 always {
-                    // Maintenant le fichier est à la racine du workspace Jenkins
+                    // Le fichier est maintenant à la racine et appartient à Jenkins
                     archiveArtifacts artifacts: 'report.html', fingerprint: true
                 }
             }

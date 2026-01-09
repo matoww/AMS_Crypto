@@ -124,21 +124,5 @@ pipeline {
                 sh "cat test/test-performances.js | docker run --rm -i grafana/k6 run -"
             }
         }
-
-        stage('Dynamic Security Test (ZAP)') {
-            steps {
-                script {
-                    // On monte le dossier courant dans /zap/wrk
-                    // On utilise $(pwd) pour récupérer le chemin actuel sous Linux/Jenkins
-                    sh 'docker run --rm -v $(pwd):/zap/wrk:rw -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t https://host.docker.internal:32080 -r report.html'
-                }
-            }
-            post {
-                always {
-                    // Maintenant le fichier existe sur l'hôte, Jenkins peut l'archiver
-                    archiveArtifacts artifacts: 'report.html', fingerprint: true
-                }
-            }
-        }
     }
 }

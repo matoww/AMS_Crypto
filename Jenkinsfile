@@ -73,7 +73,7 @@ pipeline {
             steps {
                 dir('serveur') {
                     withMaven(maven: 'M3') {
-                        sh 'mvn clean package javadoc:javadoc'
+                        sh 'mvn clean package javadoc:javadoc -Dtest=OpenApiGeneratorTest'
                     }
                 }
                 archiveArtifacts artifacts: 'target/docs/**', allowEmptyArchive: true

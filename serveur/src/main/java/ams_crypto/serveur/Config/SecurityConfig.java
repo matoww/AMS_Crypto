@@ -29,7 +29,7 @@ public class SecurityConfig {
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/*", "/getInfoCrypto/*", "/getInfoCryptoList", "/getCryptoNameLimit").permitAll()
+                .requestMatchers("/auth/*", "/getInfoCrypto/*", "/getInfoCryptoList", "/getCryptoNameLimit","/v3/api-docs").permitAll()
                 .requestMatchers("/addCrypto").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )

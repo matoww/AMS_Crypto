@@ -77,7 +77,6 @@ pipeline {
         stage('Dynamic Security Test (ZAP) - Frontend') {
             steps {
                 script {
-                    // Changement ici : on précise /zap/wrk/report.html
                     sh '''
                         docker run --rm -u root \
                         -v $(pwd):/zap/wrk:rw \
@@ -86,8 +85,6 @@ pipeline {
                         -r /zap/wrk/report.html || true
                     '''
                     
-                    // Petit fix de sécurité pour Jenkins : s'assurer que Jenkins possède le fichier
-                    // (Docker en 'u root' crée des fichiers appartenant à root)
                     sh 'sudo chown $USER:$USER report.html || true'
                 }
             }

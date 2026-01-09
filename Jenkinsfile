@@ -82,10 +82,8 @@ pipeline {
                         -v $(pwd):/zap/wrk:rw \
                         -t ghcr.io/zaproxy/zaproxy:stable \
                         zap-baseline.py -t http://host.docker.internal:30080 \
-                        -r /zap/wrk/report.html || true
+                        -r report.html || true
                     '''
-                    
-                    sh 'sudo chown $USER:$USER report.html || true'
                 }
             }
             post {

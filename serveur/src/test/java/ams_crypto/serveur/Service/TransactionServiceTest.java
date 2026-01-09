@@ -52,17 +52,13 @@ public class TransactionServiceTest {
     @Test
     @DisplayName("Achat - Créer un nouvel actif si l'utilisateur n'en possède pas")
     void testCreateTransaction_Achat_NewActif() {
-        // Arrange
         float montantTotal = 200.0f;
         Long quantite = 2L;
-        // L'utilisateur ne possède pas encore de BTC
         when(actifRepository.getActifByPortefeuilleAndCrypto(idPortefeuille, idCrypto)).thenReturn(null);
 
-        // Act
         transactionService.createTransaction(mockPortefeuille, mockCrypto, quantite, "ACHAT", montantTotal);
 
-        // Assert
-        assertEquals(800.0d, mockPortefeuille.getSolde()); // 1000 - 200
+        assertEquals(800.0d, mockPortefeuille.getSolde()); 
         verify(actifRepository).save(argThat(actif -> 
             actif.getPossede().equals(quantite) && 
             actif.getCrypto().equals(mockCrypto)
@@ -74,15 +70,12 @@ public class TransactionServiceTest {
     @Test
     @DisplayName("Achat - Mettre à jour la quantité si l'actif existe déjà")
     void testCreateTransaction_Achat_ExistingActif() {
-        // Arrange
         Actif existingActif = new Actif();
         existingActif.setPossede(5L);
         when(actifRepository.getActifByPortefeuilleAndCrypto(idPortefeuille, idCrypto)).thenReturn(existingActif);
 
-        // Act
         transactionService.createTransaction(mockPortefeuille, mockCrypto, 3L, "ACHAT", 300.0f);
 
-        // Assert
         assertEquals(700.0d, mockPortefeuille.getSolde());
         assertEquals(8L, existingActif.getPossede()); // 5 + 3
         verify(actifRepository).save(existingActif);
@@ -91,15 +84,12 @@ public class TransactionServiceTest {
     @Test
     @DisplayName("Vente - Augmenter le solde et réduire la quantité d'actifs")
     void testCreateTransaction_Vente_Success() {
-        // Arrange
         Actif existingActif = new Actif();
         existingActif.setPossede(10L);
         when(actifRepository.getActifByPortefeuilleAndCrypto(idPortefeuille, idCrypto)).thenReturn(existingActif);
 
-        // Act
         transactionService.createTransaction(mockPortefeuille, mockCrypto, 4L, "VENTE", 400.0f);
 
-        // Assert
         assertEquals(1400.0d, mockPortefeuille.getSolde()); // 1000 + 400
         assertEquals(6L, existingActif.getPossede()); // 10 - 4
         verify(actifRepository).save(existingActif);
@@ -108,13 +98,10 @@ public class TransactionServiceTest {
     @Test
     @DisplayName("Vente - Échec si la quantité possédée est insuffisante")
     void testCreateTransaction_Vente_InsufficientFunds() {
-        // Arrange
         Actif existingActif = new Actif();
         existingActif.setPossede(2L);
         when(actifRepository.getActifByPortefeuilleAndCrypto(idPortefeuille, idCrypto)).thenReturn(existingActif);
 
-        // Act & Assert
-        // Le code actuel lève une IllegalArgumentException si les conditions de vente ne sont pas remplies
         assertThrows(IllegalArgumentException.class, () -> {
             transactionService.createTransaction(mockPortefeuille, mockCrypto, 5L, "VENTE", 500.0f);
         });
@@ -124,7 +111,6 @@ public class TransactionServiceTest {
     @Test
     @DisplayName("Erreur - Lever une exception pour un type de transaction inconnu")
     void testCreateTransaction_InvalidType() {
-        // Act & Assert
         assertThrows(IllegalArgumentException.class, () -> {
             transactionService.createTransaction(mockPortefeuille, mockCrypto, 1L, "HOLD", 100.0f);
         });
@@ -133,14 +119,11 @@ public class TransactionServiceTest {
     @Test
     @DisplayName("Historique - Récupérer toutes les transactions d'un portefeuille")
     void testGetAllTransactionsByPortefeuille() {
-        // Arrange
         when(transactionRepository.findAllByPortefeuilleId(idPortefeuille))
             .thenReturn(Arrays.asList(new Transaction(), new Transaction()));
 
-        // Act
         List<Transaction> result = transactionService.getAllTransactionsByPortefeuille(mockPortefeuille);
 
-        // Assert
         assertEquals(2, result.size());
         verify(transactionRepository).findAllByPortefeuilleId(idPortefeuille);
     }

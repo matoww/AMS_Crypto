@@ -18,11 +18,19 @@ public class UtilisateurController {
     @Autowired
     public ActifService actifService;
 
+    /**
+     * Récupère le portefeuille de l'utilisateur
+     * POST /getPortefeuille
+     */
     @PostMapping("/getPortefeuille")
     public ResponseEntity<?> getPortefeuille(@AuthenticationPrincipal Long userId) {
         return ResponseEntity.ok(portefeuilleService.getPortefeuilleByIdUtilisateur(userId));
     }
 
+    /**
+     * Récupère l'actif de l'utilisateur
+     * POST /getActif
+     */
     @PostMapping("/getActif")
     public ResponseEntity<?> getActif(@AuthenticationPrincipal Long userId) {
         Long idPortefeuille = portefeuilleService.getPortefeuilleByIdUtilisateur(userId).getIdPortefeuille();

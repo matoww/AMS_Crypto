@@ -27,6 +27,10 @@ public class TransactionController {
     @Autowired
     private CryptoMonnaieService cryptoMonnaieService;
 
+    /**
+     * Crée une nouvelle transaction (achat/vente)
+     * POST /newTransaction
+     */
     @PostMapping("/newTransaction")
     public ResponseEntity<?> createTransaction(@RequestBody Transactionrequest request, @AuthenticationPrincipal Long userId) {
         // Récupérer l'utilisateur enregistrés dans la session (à voir)
@@ -48,7 +52,11 @@ public class TransactionController {
             return ResponseEntity.status(HttpStatus.CREATED).body("Transaction effectuée avec succès.");
         }
     }
-    
+
+    /**
+     * Récupère toutes les transactions de l'utilisateur
+     * POST /getAllTransactions
+     */
     @PostMapping("/getAllTransactions")
     public ResponseEntity<?> getAllTransactions(@AuthenticationPrincipal Long userId) {
         // Récupérer l'utilisateur enregistrés dans la session (à voir)

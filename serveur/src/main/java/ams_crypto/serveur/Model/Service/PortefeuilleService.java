@@ -12,6 +12,9 @@ public class PortefeuilleService {
     @Autowired
     private PortefeuilleRepository portefeuilleRepository;
 
+    /**
+     * Récupère le portefeuille d'un utilisateur par son ID
+     */
     public Portefeuille getPortefeuilleByIdUtilisateur(Long idUtilisateur) {
         return portefeuilleRepository.getPortefeuilleByIdUtilisateur(idUtilisateur);
     }

@@ -97,7 +97,7 @@ public class CryptoMonnaieServiceTest {
 
         List<List<CryptoInfo>> result = cryptoMonnaieService.getCryptoInfoByNameList(names, limit);
 
-        assertEquals(2, result.size()); // Une liste par nom
+        assertEquals(2, result.size());
         verify(cryptoMonnaieRepository, times(2)).findInfoByCryptoMonnaieNameWithLimit(anyString(), eq(limit));
     }
 

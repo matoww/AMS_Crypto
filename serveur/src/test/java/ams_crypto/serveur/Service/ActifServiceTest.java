@@ -45,15 +45,12 @@ public class ActifServiceTest {
     @Test
     @DisplayName("Vérifier la récupération d'un actif spécifique par portefeuille et crypto")
     void testGetActifByPortefeuilleAndCrypto() {
-        // Arrange
         Actif expectedActif = new Actif();
         when(actifRepository.getActifByPortefeuilleAndCrypto(idPortefeuille, 10L))
             .thenReturn(expectedActif);
 
-        // Act
         Actif result = actifService.getActifByPortefeuilleAndCrypto(10L, idPortefeuille);
 
-        // Assert
         assertNotNull(result);
         verify(actifRepository).getActifByPortefeuilleAndCrypto(idPortefeuille, 10L);
     }
@@ -71,10 +68,8 @@ public class ActifServiceTest {
         when(transactionRepository.calculateAverageBuyPrice(idPortefeuille, 10L))
             .thenReturn(45000.0);
 
-        // Act
         List<ams_crypto.serveur.Model.DTO.Actif> result = actifService.getActifByPortefeuille(idPortefeuille);
 
-        // Assert
         assertEquals(1, result.size());
         ams_crypto.serveur.Model.DTO.Actif dto = result.get(0);
         
@@ -86,7 +81,6 @@ public class ActifServiceTest {
     @Test
     @DisplayName("Gérer le cas où le prix d'achat moyen est null")
     void testGetActifByPortefeuilleWithNullPrice() {
-        // Arrange
         ActifByPortefeuille mockActif = mock(ActifByPortefeuille.class);
         when(mockActif.getCryptoMonnaie()).thenReturn(bitcoin);
         when(mockActif.getNombre()).thenReturn(1L);
@@ -94,14 +88,11 @@ public class ActifServiceTest {
         when(actifRepository.getActifByPortefeuille(idPortefeuille))
             .thenReturn(Arrays.asList(mockActif));
 
-        // Simulation d'un prix d'achat moyen non trouvable (null)
         when(transactionRepository.calculateAverageBuyPrice(idPortefeuille, 10L))
             .thenReturn(null);
 
-        // Act
         List<ams_crypto.serveur.Model.DTO.Actif> result = actifService.getActifByPortefeuille(idPortefeuille);
 
-        // Assert
-        assertEquals(0.0, result.get(0).getPrixAchatMoyen()); // Doit retourner 0.0 par défaut
+        assertEquals(0.0, result.get(0).getPrixAchatMoyen());
     }
 }

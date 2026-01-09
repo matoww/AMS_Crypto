@@ -17,18 +17,30 @@ public class UtilisateurService {
     @Autowired
     private BCryptPasswordEncoder passwordEncoder;
 
+    /**
+     * Récupère un utilisateur par son ID
+     */
     public Utilisateur getUtilisateurById(Long id) {
         return utilisateurRepository.findById(id).orElse(null);
     }
 
+    /**
+     * Récupère un utilisateur par son nom d'utilisateur
+     */
     public Utilisateur getUtilisateurByNomUtilisateur(String nomUtilisateur) {
         return utilisateurRepository.findByNomUtilisateur(nomUtilisateur);
     }
 
+    /**
+     * Récupère un utilisateur par son email
+     */
     public Utilisateur getUtilisateurByEmail(String email) {
         return utilisateurRepository.findByEmail(email);
     }
 
+    /**
+     * Sauvegarde un utilisateur avec un portefeuille associé
+     */
     public Utilisateur saveUtilisateur(Utilisateur utilisateur) {
         Portefeuille portefeuille=new Portefeuille();
         portefeuille.setUtilisateur(utilisateur);
@@ -39,6 +51,9 @@ public class UtilisateurService {
         return utilisateurRepository.save(utilisateur);
     }
 
+    /**
+     * Vérifie si le mot de passe correspond à l'utilisateur
+     */
     public boolean checkPassword(Utilisateur utilisateur, String rawPassword) {
         return passwordEncoder.matches(rawPassword, utilisateur.getMotDePasse());
     }

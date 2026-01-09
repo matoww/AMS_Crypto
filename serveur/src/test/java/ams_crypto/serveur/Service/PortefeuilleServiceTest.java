@@ -26,37 +26,30 @@ public class PortefeuilleServiceTest {
     @Test
     @DisplayName("Récupération - Trouver le portefeuille d'un utilisateur par son ID")
     void testGetPortefeuilleByIdUtilisateur_Success() {
-        // Arrange : Préparer un portefeuille fictif
         Long userId = 1L;
         Portefeuille mockPortefeuille = new Portefeuille();
         mockPortefeuille.setIdPortefeuille(10L);
-        mockPortefeuille.setSolde(5000.0d); // Solde de 5000$
+        mockPortefeuille.setSolde(5000.0d);
 
         when(portefeuilleRepository.getPortefeuilleByIdUtilisateur(userId)).thenReturn(mockPortefeuille);
 
-        // Act : Appeler la méthode du service
         Portefeuille result = portefeuilleService.getPortefeuilleByIdUtilisateur(userId);
 
-        // Assert
         assertNotNull(result);
         assertEquals(10L, result.getIdPortefeuille());
         assertEquals(5000.0d, result.getSolde());
         
-        // Vérifier que le repository a été sollicité avec le bon ID utilisateur
         verify(portefeuilleRepository).getPortefeuilleByIdUtilisateur(userId);
     }
 
     @Test
     @DisplayName("Récupération - Retourner null si aucun portefeuille n'est trouvé")
     void testGetPortefeuilleByIdUtilisateur_NotFound() {
-        // Arrange
         Long userId = 99L;
         when(portefeuilleRepository.getPortefeuilleByIdUtilisateur(userId)).thenReturn(null);
 
-        // Act
         Portefeuille result = portefeuilleService.getPortefeuilleByIdUtilisateur(userId);
 
-        // Assert
         assertNull(result);
         verify(portefeuilleRepository).getPortefeuilleByIdUtilisateur(userId);
     }

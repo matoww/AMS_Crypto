@@ -54,13 +54,10 @@ public class FavoriServiceTest {
     @Test
     @DisplayName("Récupération - Liste des favoris par ID utilisateur")
     void testGetFavorisByUserId() {
-        // Arrange
         when(favoriRepository.findByUtilisateurId(userId)).thenReturn(Arrays.asList(new Favori(mockUser, mockCrypto)));
 
-        // Act
         List<Favori> result = favoriService.getFavorisByUserId(userId);
 
-        // Assert
         assertEquals(1, result.size());
         verify(favoriRepository).findByUtilisateurId(userId);
     }
@@ -68,16 +65,13 @@ public class FavoriServiceTest {
     @Test
     @DisplayName("Ajout - Succès de l'ajout en favori")
     void testAddFavori_Success() {
-        // Arrange
         when(cryptoMonnaieRepository.findByName(cryptoName)).thenReturn(mockCrypto);
         when(favoriRepository.existsByUtilisateurIdAndCryptoId(userId, 10L)).thenReturn(false);
         when(utilisateurRepository.findById(userId)).thenReturn(Optional.of(mockUser));
         when(favoriRepository.save(any(Favori.class))).thenAnswer(i -> i.getArguments()[0]);
 
-        // Act
         Favori result = favoriService.addFavori(userId, cryptoName);
 
-        // Assert
         assertNotNull(result);
         assertEquals(mockUser, result.getUtilisateur());
         assertEquals(mockCrypto, result.getCryptoMonnaie());
@@ -87,54 +81,43 @@ public class FavoriServiceTest {
     @Test
     @DisplayName("Ajout - Échec si la crypto n'existe pas")
     void testAddFavori_CryptoNotFound() {
-        // Arrange
         when(cryptoMonnaieRepository.findByName("Inconnue")).thenReturn(null);
 
-        // Act & Assert
         assertThrows(IllegalArgumentException.class, () -> favoriService.addFavori(userId, "Inconnue"));
     }
 
     @Test
     @DisplayName("Suppression - Succès du retrait des favoris")
     void testRemoveFavori_Success() {
-        // Arrange
         Favori existingFavori = new Favori(mockUser, mockCrypto);
         when(cryptoMonnaieRepository.findByName(cryptoName)).thenReturn(mockCrypto);
         when(favoriRepository.findByUtilisateurIdAndCryptoId(userId, 10L)).thenReturn(existingFavori);
 
-        // Act
         favoriService.removeFavori(userId, cryptoName);
 
-        // Assert
         verify(favoriRepository).delete(existingFavori);
     }
 
     @Test
     @DisplayName("Vérification - Statut favori positif")
     void testIsFavori_True() {
-        // Arrange
         when(cryptoMonnaieRepository.findByName(cryptoName)).thenReturn(mockCrypto);
         when(favoriRepository.existsByUtilisateurIdAndCryptoId(userId, 10L)).thenReturn(true);
 
-        // Act
         boolean result = favoriService.isFavori(userId, cryptoName);
 
-        // Assert
         assertTrue(result);
     }
 
     @Test
     @DisplayName("Toggle - Ajout si absent")
     void testToggleFavori_AddsWhenAbsent() {
-        // Arrange
         when(cryptoMonnaieRepository.findByName(cryptoName)).thenReturn(mockCrypto);
         when(favoriRepository.findByUtilisateurIdAndCryptoId(userId, 10L)).thenReturn(null);
         when(utilisateurRepository.findById(userId)).thenReturn(Optional.of(mockUser));
 
-        // Act
         boolean isNowFavori = favoriService.toggleFavori(userId, cryptoName);
 
-        // Assert
         assertTrue(isNowFavori);
         verify(favoriRepository).save(any(Favori.class));
     }
@@ -142,15 +125,12 @@ public class FavoriServiceTest {
     @Test
     @DisplayName("Toggle - Suppression si présent")
     void testToggleFavori_RemovesWhenPresent() {
-        // Arrange
         Favori existingFavori = new Favori(mockUser, mockCrypto);
         when(cryptoMonnaieRepository.findByName(cryptoName)).thenReturn(mockCrypto);
         when(favoriRepository.findByUtilisateurIdAndCryptoId(userId, 10L)).thenReturn(existingFavori);
 
-        // Act
         boolean isNowFavori = favoriService.toggleFavori(userId, cryptoName);
 
-        // Assert
         assertFalse(isNowFavori);
         verify(favoriRepository).delete(existingFavori);
     }

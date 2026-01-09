@@ -81,6 +81,9 @@ public class NotificationService {
         }
     }
 
+    /**
+     * Supprime les notifications associées à une alerte
+     */
     @Transactional
     public void deleteByAlerteId(Long alerteId) {
         notificationRepository.deleteByAlerteId(alerteId);

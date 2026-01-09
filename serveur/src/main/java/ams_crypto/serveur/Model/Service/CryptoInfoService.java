@@ -13,7 +13,9 @@ public class CryptoInfoService {
     @Autowired
     private CryptoInfoRepository cryptoInfoRepository;
 
-
+    /**
+     * Ajoute une nouvelle information de crypto
+     */
     public CryptoInfo addCryptoInfo(CryptoInfo cryptoInfo){
         return cryptoInfoRepository.save(cryptoInfo);
     }

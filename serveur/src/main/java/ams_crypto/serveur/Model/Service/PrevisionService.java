@@ -337,6 +337,4 @@ public class PrevisionService {
             this.rSquared = rSquared;
         }
     }
-
-    // DTO interne pour les résultats de prévision
 }

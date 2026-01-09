@@ -20,6 +20,9 @@ public class ActifService {
     @Autowired
     private TransactionRepository transactionRepository;
 
+    /**
+     * Retourne un actif spécifique par portefeuille et crypto
+     */
     public Actif getActifByPortefeuilleAndCrypto(Long idCryptoMonnaie, Long idPortefeuille) {
         return actifRepository.getActifByPortefeuilleAndCrypto(idPortefeuille, idCryptoMonnaie);
     }

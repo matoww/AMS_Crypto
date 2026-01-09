@@ -49,14 +49,10 @@ public class InfoCryptoController {
             cryptoMonnaie = cryptoMonnaieService.getCryptoMonnaieByName(name);
         }
         
-        // Créer et sauvegarder les nouvelles infos
         CryptoInfo cryptoInfo = new CryptoInfo(null, priceUSD, stock, volumeEchange, variation, 
             stable, cryptoMonnaie, Timestamp.from(java.time.Instant.now()));
         cryptoInfoService.addCryptoInfo(cryptoInfo);
-        
-        // ========================================
-        // NOUVEAU: Vérifier et déclencher les alertes
-        // ========================================
+
         try {
             List<Notification> triggeredNotifications = alerteService.checkAndTriggerAlertes(
                 name, priceUSD, volumeEchange, variation
@@ -67,13 +63,16 @@ public class InfoCryptoController {
                     triggeredNotifications.size());
             }
         } catch (Exception e) {
-            // Log l'erreur mais ne pas faire échouer l'ajout de crypto
             System.err.println("Erreur lors de la vérification des alertes: " + e.getMessage());
         }
         
         return "Crypto added successfully";
     }
 
+    /**
+     * Récupère les informations d'une crypto avec une limite ou une date spécifique
+     * GET /getInfoCrypto/{nom}
+     */
     @GetMapping("/getInfoCrypto/{nom}")
     public List<CryptoInfo> getInfoCrypto(@PathVariable String nom, 
         @RequestParam(required = false, defaultValue = "10") int limit,
@@ -88,24 +87,32 @@ public class InfoCryptoController {
         }
     }
 
+    /**
+     * Récupère les informations de plusieurs cryptos par liste de noms
+     * GET /getInfoCryptoList
+     */
     @GetMapping("/getInfoCryptoList")
     public List<List<CryptoInfo>> getInfoCryptoList(@RequestParam List<String> names, @RequestParam(required = false, defaultValue = "10") int limit) {
         Pageable pageable = PageRequest.of(0, limit);
         return cryptoMonnaieService.getCryptoInfoByNameList(names, pageable);
     }
     
-
+    /**
+     * Récupère une liste de noms de cryptos avec une limite
+     * GET /getCryptoNameLimit
+     */
     @GetMapping("/getCryptoNameLimit")
     public List<String> getCryptoNameLimit(@RequestParam(required = false, defaultValue = "5") int limit) {
         Pageable pageable = PageRequest.of(0, limit);
         return cryptoMonnaieService.getAllCryptoNamesWithLimit(pageable);
     }
 
-
+    /**
+     * Récupère la liste de tous les noms et symboles de cryptos
+     * GET /getAllCryptoNamesAndSymbol
+     */
     @GetMapping("/getAllCryptoNamesAndSymbol")
     public List<List<String>> getAllCryptoName() {
         return cryptoMonnaieService.getAllCryptoNamesAnsSymbols();
     }
-    
-    
 }

@@ -34,6 +34,10 @@ public class AuthenticationController {
     @Autowired
     private RefreshTokenService refreshTokenService;
 
+    /** 
+     * Endpoint de connexion
+     * POST /auth/login
+     */
     @PostMapping("/login")
     public ResponseEntity<java.util.Map<String, Object>> connexion(@RequestBody Connexion connexion) {
         Utilisateur user = utilisateurService.getUtilisateurByEmail(connexion.getEmail());
@@ -68,7 +72,11 @@ public class AuthenticationController {
             );
         }
     }
-    
+
+    /**
+     * Endpoint d'enregistrement
+     * POST /auth/register
+     */
     @PostMapping("/register")
     public String register(@RequestBody Register register) {
         Utilisateur newUser = new Utilisateur();
@@ -79,6 +87,10 @@ public class AuthenticationController {
         return "User registered successfully";
     }
 
+    /**
+     * Endpoint de rafraîchissement du token
+     * POST /auth/refresh
+     */
     @PostMapping("/refresh")
     public ResponseEntity<?> refreshToken(@RequestBody RefreshTokenRequest token) {
         // 1. On récupère et vérifie le token (Logique métier)

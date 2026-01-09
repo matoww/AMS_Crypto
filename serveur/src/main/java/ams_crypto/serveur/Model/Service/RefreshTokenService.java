@@ -25,10 +25,16 @@ public class RefreshTokenService {
     @Autowired
     private UtilisateurRepository utilisateurRepository;
 
+    /**
+     * Recherche un refresh token par sa chaîne de caractères
+     */
     public Optional<RefreshToken> findByToken(String token) {
         return refreshTokenRepository.findByToken(token);
     }
 
+    /**
+     * Crée un nouveau refresh token pour un utilisateur donné
+     */
     @Transactional
     public RefreshToken createRefreshToken(Long userId) {
         Utilisateur utilisateur = utilisateurRepository.findById(userId).get();
@@ -44,6 +50,9 @@ public class RefreshTokenService {
         return refreshTokenRepository.save(refreshToken);
     }
 
+    /**
+     * Vérifie si le token a expiré et le supprime si c'est le cas
+     */
     public RefreshToken verifyExpiration(RefreshToken token) {
         if (token.getExpiryDate().compareTo(Instant.now()) < 0) {
             refreshTokenRepository.delete(token);
@@ -52,6 +61,9 @@ public class RefreshTokenService {
         return token;
     }
 
+    /**
+     * Recherche un refresh token par l'ID utilisateur
+     */
     public Optional<RefreshToken> findByUserId(Long userId) {
         return refreshTokenRepository.findByUtilisateurId(userId);
     }

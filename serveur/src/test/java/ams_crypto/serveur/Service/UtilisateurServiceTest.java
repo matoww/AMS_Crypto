@@ -45,14 +45,11 @@ public class UtilisateurServiceTest {
     @Test
     @DisplayName("Sauvegarde - Initialisation complète d'un nouvel utilisateur")
     void testSaveUtilisateur_ComplexLogic() {
-        // Arrange : Configurer le hachage et la sauvegarde
         when(passwordEncoder.encode("rawPassword123")).thenReturn("encodedHash123");
         when(utilisateurRepository.save(any(Utilisateur.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        // Act
         Utilisateur savedUser = utilisateurService.saveUtilisateur(testUser);
 
-        // Assert
         assertNotNull(savedUser.getPortefeuille(), "Un portefeuille doit être créé automatiquement");
         assertEquals(0.0, savedUser.getPortefeuille().getSolde(), "Le solde initial doit être de 0.0");
         assertEquals("USER", savedUser.getRole(), "Le rôle par défaut doit être USER");
@@ -65,13 +62,10 @@ public class UtilisateurServiceTest {
     @Test
     @DisplayName("Récupération - Trouver par ID")
     void testGetUtilisateurById() {
-        // Arrange
         when(utilisateurRepository.findById(1L)).thenReturn(Optional.of(testUser));
 
-        // Act
         Utilisateur result = utilisateurService.getUtilisateurById(1L);
 
-        // Assert
         assertNotNull(result);
         assertEquals("JohnDoe", result.getNomUtilisateur());
     }
@@ -79,13 +73,10 @@ public class UtilisateurServiceTest {
     @Test
     @DisplayName("Recherche - Trouver par Email")
     void testGetUtilisateurByEmail() {
-        // Arrange
         when(utilisateurRepository.findByEmail("john@example.com")).thenReturn(testUser);
 
-        // Act
         Utilisateur result = utilisateurService.getUtilisateurByEmail("john@example.com");
 
-        // Assert
         assertNotNull(result);
         assertEquals(1L, result.getId());
     }
@@ -93,14 +84,11 @@ public class UtilisateurServiceTest {
     @Test
     @DisplayName("Sécurité - Vérification correcte du mot de passe")
     void testCheckPassword() {
-        // Arrange
         testUser.setMotDePasse("encodedHash");
         when(passwordEncoder.matches("rawPassword123", "encodedHash")).thenReturn(true);
 
-        // Act
         boolean isValid = utilisateurService.checkPassword(testUser, "rawPassword123");
 
-        // Assert
         assertTrue(isValid);
         verify(passwordEncoder).matches("rawPassword123", "encodedHash");
     }

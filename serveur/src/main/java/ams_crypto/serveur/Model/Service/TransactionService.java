@@ -27,6 +27,9 @@ public class TransactionService {
     @Autowired
     private ActifRepository actifRepository;
 
+    /**
+     * Crée une nouvelle transaction et met à jour le portefeuille et l'actif associé
+     */
     public void createTransaction(Portefeuille portefeuille, CryptoMonnaie cryptoMonnaie, Long nombre, String typeTransaction, Float montantTotal) {
         Transaction transaction = new Transaction();
         transaction.setPortefeuille(portefeuille);
@@ -59,6 +62,9 @@ public class TransactionService {
         actifRepository.save(actif);
     }
 
+    /**
+     * Récupère toutes les transactions associées à un portefeuille
+     */
     public List<Transaction> getAllTransactionsByPortefeuille(Portefeuille portefeuille) {
         return transactionRepository.findAllByPortefeuilleId(portefeuille.getIdPortefeuille());
     }

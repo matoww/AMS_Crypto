@@ -13,6 +13,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -36,6 +37,7 @@ public class AlerteServiceTest {
 
     @BeforeEach
     void setUp() {
+        Locale.setDefault(Locale.FRANCE);
         mockUser = new Utilisateur();
         mockUser.setId(1L);
         mockUser.setNomUtilisateur("TestUser");
@@ -43,7 +45,6 @@ public class AlerteServiceTest {
         mockCrypto = new CryptoMonnaie("Bitcoin", "BTC");
         mockCrypto.setIdCrypto(100L);
 
-        // Alerte par défaut : Prix > 50 000
         mockAlerte = new Alerte(mockUser, mockCrypto, Alerte.TypeCondition.SUPERIEUR, 
                                 Alerte.TypeMetrique.PRIX, 50000.0, null, null);
         mockAlerte.setIdAlerte(1L);

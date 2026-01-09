@@ -29,7 +29,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(InfoCryptoController.class)
-public class InfoCryptoControllerTest {
+class InfoCryptoControllerTest {
 
     @Autowired
     private MockMvc mockMvc;

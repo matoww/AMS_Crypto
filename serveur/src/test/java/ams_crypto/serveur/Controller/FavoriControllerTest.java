@@ -25,7 +25,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(FavoriController.class)
-public class FavoriControllerTest {
+class FavoriControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
@@ -63,7 +63,7 @@ public class FavoriControllerTest {
         Map<String, String> body = new HashMap<>();
         body.put("cryptoName", "Bitcoin");
         
-        when(favoriService.addFavori(eq(testUserId), eq("Bitcoin"))).thenReturn(new Favori());
+        when(favoriService.addFavori(testUserId, eq("Bitcoin"))).thenReturn(new Favori());
 
         mockMvc.perform(post("/favoris/add")
                         .with(authentication(mockAuth()))
@@ -94,7 +94,7 @@ public class FavoriControllerTest {
         Map<String, String> body = new HashMap<>();
         body.put("cryptoName", "Bitcoin");
         
-        when(favoriService.toggleFavori(eq(testUserId), eq("Bitcoin"))).thenReturn(true);
+        when(favoriService.toggleFavori(testUserId, eq("Bitcoin"))).thenReturn(true);
 
         mockMvc.perform(post("/favoris/toggle")
                         .with(authentication(mockAuth()))

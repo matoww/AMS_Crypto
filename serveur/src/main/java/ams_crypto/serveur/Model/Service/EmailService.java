@@ -1,6 +1,5 @@
 package ams_crypto.serveur.Model.Service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -12,14 +11,17 @@ import jakarta.mail.internet.MimeMessage;
 @Service
 public class EmailService {
     
-    @Autowired
-    private JavaMailSender mailSender;
+    private final JavaMailSender mailSender;
     
-    @Value("${app.frontend.url:http://localhost:30080}")
+    @Value("${app.frontend.url:#{'http://localhost:30080'}}")
     private String frontendUrl;
     
-    @Value("${spring.mail.username:noreply@cryptovault.com}")
+    @Value("${spring.mail.username:#{'noreply@cryptovault.com'}}")    
     private String fromEmail;
+
+    public EmailService(JavaMailSender mailSender) {
+        this.mailSender = mailSender;
+    }
     
     /**
      * Envoie un email de réinitialisation de mot de passe

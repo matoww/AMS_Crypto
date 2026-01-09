@@ -2,7 +2,6 @@ package ams_crypto.serveur.Model.Service;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,8 +11,11 @@ import ams_crypto.serveur.Model.Repository.NotificationRepository;
 @Service
 public class NotificationService {
     
-    @Autowired
-    private NotificationRepository notificationRepository;
+    private final NotificationRepository notificationRepository;
+
+    public NotificationService(NotificationRepository notificationRepository) {
+        this.notificationRepository = notificationRepository;
+    }
     
     /**
      * Récupère toutes les notifications d'un utilisateur

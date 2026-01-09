@@ -4,7 +4,6 @@ import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,11 +19,13 @@ import ams_crypto.serveur.Model.DTO.PredictionResult;
 @RestController
 public class PrevisionController {
 
-    @Autowired
-    private CryptoMonnaieService cryptoMonnaieService;
+    private final CryptoMonnaieService cryptoMonnaieService;
+    private final PrevisionService previsionService;
 
-    @Autowired
-    private PrevisionService previsionService;
+    public PrevisionController(CryptoMonnaieService cryptoMonnaieService, PrevisionService previsionService) {
+        this.cryptoMonnaieService = cryptoMonnaieService;
+        this.previsionService = previsionService;
+    }
 
     /**
      * Récupère les prévisions pour une crypto donnée.

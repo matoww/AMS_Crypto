@@ -2,7 +2,6 @@ package ams_crypto.serveur.Config;
 
 import java.util.Arrays;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -19,10 +18,9 @@ import ams_crypto.serveur.Model.Service.Auth.JwtService;
 @Configuration
 public class SecurityConfig {
 
-    @Autowired
-    private JwtService jwtService;
+    private final JwtService jwtService;
 
-    public SecurityConfig( JwtService jwtService) {
+    public SecurityConfig(JwtService jwtService) {
         this.jwtService = jwtService;
     }
 

@@ -3,7 +3,7 @@ package ams_crypto.serveur.Controller;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,8 +18,11 @@ import ams_crypto.serveur.Model.Service.NotificationService;
 @RestController
 public class NotificationController {
     
-    @Autowired
-    private NotificationService notificationService;
+    private final NotificationService notificationService;
+
+    public NotificationController(NotificationService notificationService) {
+        this.notificationService = notificationService;
+    }
     
     /**
      * Récupère toutes les notifications de l'utilisateur
@@ -31,7 +34,7 @@ public class NotificationController {
             List<Notification> notifications = notificationService.getNotificationsByUserId(userId);
             return ResponseEntity.ok(notifications);
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
     
@@ -45,7 +48,7 @@ public class NotificationController {
             List<Notification> notifications = notificationService.getUnreadNotificationsByUserId(userId);
             return ResponseEntity.ok(notifications);
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
     
@@ -59,7 +62,7 @@ public class NotificationController {
             Long count = notificationService.countUnreadNotifications(userId);
             return ResponseEntity.ok(Map.of("count", count));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
     
@@ -76,9 +79,9 @@ public class NotificationController {
             if (notification != null) {
                 return ResponseEntity.ok(notification);
             }
-            return ResponseEntity.badRequest().body("Notification non trouvée");
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Notification non trouvée");
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
     
@@ -92,7 +95,7 @@ public class NotificationController {
             notificationService.markAllAsRead(userId);
             return ResponseEntity.ok(Map.of("success", true, "message", "Toutes les notifications marquées comme lues"));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
     
@@ -108,7 +111,7 @@ public class NotificationController {
             notificationService.deleteNotification(userId, notificationId);
             return ResponseEntity.ok(Map.of("success", true, "message", "Notification supprimée"));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
     
@@ -122,7 +125,7 @@ public class NotificationController {
             notificationService.deleteReadNotifications(userId);
             return ResponseEntity.ok(Map.of("success", true, "message", "Notifications lues supprimées"));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
 }

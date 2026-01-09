@@ -3,7 +3,6 @@ package ams_crypto.serveur.Model.Service;
 import java.sql.Timestamp;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
@@ -13,8 +12,12 @@ import ams_crypto.serveur.Model.Repository.CryptoMonnaieRepository;
 
 @Service
 public class CryptoMonnaieService {
-    @Autowired
-    private CryptoMonnaieRepository cryptoMonnaieRepository;
+
+    private final CryptoMonnaieRepository cryptoMonnaieRepository;
+
+    public CryptoMonnaieService(CryptoMonnaieRepository cryptoMonnaieRepository) {
+        this.cryptoMonnaieRepository = cryptoMonnaieRepository;
+    }
 
     /**
      * Récupère tous les noms de cryptos

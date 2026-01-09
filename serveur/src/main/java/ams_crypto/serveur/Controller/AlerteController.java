@@ -3,7 +3,7 @@ package ams_crypto.serveur.Controller;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,9 +18,12 @@ import ams_crypto.serveur.Model.Service.AlerteService;
 
 @RestController
 public class AlerteController {
-    
-    @Autowired
-    private AlerteService alerteService;
+
+    private final AlerteService alerteService;
+
+    public AlerteController(AlerteService alerteService) {
+        this.alerteService = alerteService;
+    }
     
     /**
      * Récupère toutes les alertes de l'utilisateur
@@ -46,7 +49,7 @@ public class AlerteController {
             List<Alerte> alertes = alerteService.getActiveAlertesByUserId(userId);
             return ResponseEntity.ok(alertes);
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
     
@@ -62,7 +65,7 @@ public class AlerteController {
             List<Alerte> alertes = alerteService.getAlertesByUserIdAndCrypto(userId, cryptoName);
             return ResponseEntity.ok(alertes);
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
     
@@ -99,7 +102,7 @@ public class AlerteController {
             
             return ResponseEntity.ok(alerte);
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
     
@@ -115,7 +118,7 @@ public class AlerteController {
             alerteService.deleteAlerte(userId, alerteId);
             return ResponseEntity.ok(Map.of("success", true, "message", "Alerte supprimée"));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
     
@@ -132,9 +135,9 @@ public class AlerteController {
             if (alerte != null) {
                 return ResponseEntity.ok(alerte);
             }
-            return ResponseEntity.badRequest().body("Alerte non trouvée");
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Alerte non trouvée");
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
     
@@ -148,7 +151,7 @@ public class AlerteController {
             Long count = alerteService.countActiveAlertes(userId);
             return ResponseEntity.ok(Map.of("count", count));
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }
     }
 }

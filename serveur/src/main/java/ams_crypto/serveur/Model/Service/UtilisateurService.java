@@ -1,6 +1,5 @@
 package ams_crypto.serveur.Model.Service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -11,11 +10,13 @@ import ams_crypto.serveur.Model.Repository.UtilisateurRepository;
 @Service
 public class UtilisateurService {
     
-    @Autowired
-    private UtilisateurRepository utilisateurRepository;
+    private final UtilisateurRepository utilisateurRepository;
+    private final BCryptPasswordEncoder passwordEncoder;
 
-    @Autowired
-    private BCryptPasswordEncoder passwordEncoder;
+    public UtilisateurService(UtilisateurRepository utilisateurRepository) {
+        this.utilisateurRepository = utilisateurRepository;
+        this.passwordEncoder = new BCryptPasswordEncoder();
+    }
 
     /**
      * Récupère un utilisateur par son ID

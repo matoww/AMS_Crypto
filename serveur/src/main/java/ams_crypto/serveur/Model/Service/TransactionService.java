@@ -3,7 +3,6 @@ package ams_crypto.serveur.Model.Service;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import ams_crypto.serveur.Model.Entity.Actif;
@@ -18,14 +17,17 @@ import ams_crypto.serveur.Model.Repository.TransactionRepository;
 @Service
 public class TransactionService {
 
-    @Autowired
-    private PortefeuilleRepository portefeuillerRepository;
+    private final PortefeuilleRepository portefeuillerRepository;
+    private final TransactionRepository transactionRepository;
+    private final ActifRepository actifRepository;
 
-    @Autowired
-    private TransactionRepository transactionRepository;
-
-    @Autowired
-    private ActifRepository actifRepository;
+    public TransactionService(PortefeuilleRepository portefeuillerRepository,
+                              TransactionRepository transactionRepository,
+                              ActifRepository actifRepository) {
+        this.portefeuillerRepository = portefeuillerRepository;
+        this.transactionRepository = transactionRepository;
+        this.actifRepository = actifRepository;
+    }
 
     /**
      * Crée une nouvelle transaction et met à jour le portefeuille et l'actif associé

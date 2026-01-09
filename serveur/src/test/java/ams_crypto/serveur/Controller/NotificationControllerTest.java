@@ -22,7 +22,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(NotificationController.class)
-public class NotificationControllerTest {
+class NotificationControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
@@ -89,7 +89,7 @@ public class NotificationControllerTest {
     @DisplayName("POST /notifications/read/{id} - Marquer comme lue")
     void testMarkAsRead_Success() throws Exception {
         sampleNotification.setLue(true);
-        when(notificationService.markAsRead(eq(testUserId), eq(500L))).thenReturn(sampleNotification);
+        when(notificationService.markAsRead(testUserId, eq(500L))).thenReturn(sampleNotification);
 
         mockMvc.perform(post("/notifications/read/500")
                         .with(authentication(mockAuth()))

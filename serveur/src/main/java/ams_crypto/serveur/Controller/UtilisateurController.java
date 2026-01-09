@@ -1,6 +1,5 @@
 package ams_crypto.serveur.Controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -12,11 +11,13 @@ import ams_crypto.serveur.Model.Service.PortefeuilleService;
 @RestController
 public class UtilisateurController {
     
-    @Autowired
-    public PortefeuilleService portefeuilleService;
+    public final PortefeuilleService portefeuilleService;
+    public final ActifService actifService;
 
-    @Autowired
-    public ActifService actifService;
+    public UtilisateurController(PortefeuilleService portefeuilleService, ActifService actifService) {
+        this.portefeuilleService = portefeuilleService;
+        this.actifService = actifService;
+    }
 
     /**
      * Récupère le portefeuille de l'utilisateur

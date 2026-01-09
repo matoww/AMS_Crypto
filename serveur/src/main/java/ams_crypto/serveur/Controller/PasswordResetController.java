@@ -2,7 +2,6 @@ package ams_crypto.serveur.Controller;
 
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,8 +16,11 @@ import ams_crypto.serveur.Model.Service.PasswordResetTokenService;
 @RequestMapping("/auth")
 public class PasswordResetController {
     
-    @Autowired
-    private PasswordResetTokenService passwordResetService;
+    private final PasswordResetTokenService passwordResetService;
+
+    public PasswordResetController(PasswordResetTokenService passwordResetService) {
+        this.passwordResetService = passwordResetService;
+    }
     
     /**
      * Demande de réinitialisation de mot de passe

@@ -12,7 +12,6 @@ import ams_crypto.serveur.Model.Service.RefreshTokenService;
 import ams_crypto.serveur.Model.Service.UtilisateurService;
 import ams_crypto.serveur.Model.Service.Auth.JwtService;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,14 +24,15 @@ import java.util.Map;
 @RequestMapping("/auth")
 public class AuthenticationController {
 
-    @Autowired
-    private JwtService jwtService;
+    private final JwtService jwtService;
+    private final UtilisateurService utilisateurService;
+    private final RefreshTokenService refreshTokenService;
 
-    @Autowired
-    private UtilisateurService utilisateurService;
-
-    @Autowired
-    private RefreshTokenService refreshTokenService;
+    public AuthenticationController(JwtService jwtService, UtilisateurService utilisateurService, RefreshTokenService refreshTokenService) {
+        this.jwtService = jwtService;
+        this.utilisateurService = utilisateurService;
+        this.refreshTokenService = refreshTokenService;
+    }
 
     /** 
      * Endpoint de connexion

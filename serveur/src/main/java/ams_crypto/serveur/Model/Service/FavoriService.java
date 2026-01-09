@@ -2,7 +2,6 @@ package ams_crypto.serveur.Model.Service;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,14 +15,17 @@ import ams_crypto.serveur.Model.Repository.UtilisateurRepository;
 @Service
 public class FavoriService {
     
-    @Autowired
-    private FavoriRepository favoriRepository;
-    
-    @Autowired
-    private UtilisateurRepository utilisateurRepository;
-    
-    @Autowired
-    private CryptoMonnaieRepository cryptoMonnaieRepository;
+    private final FavoriRepository favoriRepository;
+    private final UtilisateurRepository utilisateurRepository;
+    private final CryptoMonnaieRepository cryptoMonnaieRepository;
+
+    public FavoriService(FavoriRepository favoriRepository,
+                        UtilisateurRepository utilisateurRepository,
+                        CryptoMonnaieRepository cryptoMonnaieRepository) {
+        this.favoriRepository = favoriRepository;
+        this.utilisateurRepository = utilisateurRepository;
+        this.cryptoMonnaieRepository = cryptoMonnaieRepository;
+    }
     
     /**
      * Récupère tous les favoris d'un utilisateur

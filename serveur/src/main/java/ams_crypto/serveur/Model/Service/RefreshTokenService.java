@@ -4,7 +4,6 @@ import ams_crypto.serveur.Model.Entity.RefreshToken;
 import ams_crypto.serveur.Model.Entity.Utilisateur;
 import ams_crypto.serveur.Model.Repository.RefreshTokenRepository;
 import ams_crypto.serveur.Model.Repository.UtilisateurRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,12 +17,13 @@ public class RefreshTokenService {
 
     @Value("${jwt.refreshExpiration}")
     private Long refreshTokenDurationMs;
+    private final RefreshTokenRepository refreshTokenRepository;
+    private final UtilisateurRepository utilisateurRepository;
 
-    @Autowired
-    private RefreshTokenRepository refreshTokenRepository;
-
-    @Autowired
-    private UtilisateurRepository utilisateurRepository;
+    public RefreshTokenService(RefreshTokenRepository refreshTokenRepository, UtilisateurRepository utilisateurRepository) {
+        this.refreshTokenRepository = refreshTokenRepository;
+        this.utilisateurRepository = utilisateurRepository;
+    }
 
     /**
      * Recherche un refresh token par sa chaîne de caractères

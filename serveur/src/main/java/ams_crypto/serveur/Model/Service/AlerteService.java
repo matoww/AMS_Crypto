@@ -4,7 +4,6 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,17 +21,18 @@ import ams_crypto.serveur.Model.Repository.UtilisateurRepository;
 @Service
 public class AlerteService {
     
-    @Autowired
-    private AlerteRepository alerteRepository;
-    
-    @Autowired
-    private NotificationRepository notificationRepository;
-    
-    @Autowired
-    private UtilisateurRepository utilisateurRepository;
-    
-    @Autowired
-    private CryptoMonnaieRepository cryptoMonnaieRepository;
+    private final AlerteRepository alerteRepository;
+    private final NotificationRepository notificationRepository;
+    private final UtilisateurRepository utilisateurRepository;
+    private final CryptoMonnaieRepository cryptoMonnaieRepository;
+
+    public AlerteService(AlerteRepository alerteRepository, NotificationRepository notificationRepository,
+                         UtilisateurRepository utilisateurRepository, CryptoMonnaieRepository cryptoMonnaieRepository) {
+        this.alerteRepository = alerteRepository;
+        this.notificationRepository = notificationRepository;
+        this.utilisateurRepository = utilisateurRepository;
+        this.cryptoMonnaieRepository = cryptoMonnaieRepository;
+    }
     
     /**
      * Récupère toutes les alertes d'un utilisateur

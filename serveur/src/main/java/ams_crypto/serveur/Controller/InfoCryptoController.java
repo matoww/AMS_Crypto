@@ -4,7 +4,6 @@ import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,14 +22,15 @@ import org.springframework.web.bind.annotation.PathVariable;
 @RestController
 public class InfoCryptoController {
 
-    @Autowired
-    private CryptoMonnaieService cryptoMonnaieService;
+    private final CryptoMonnaieService cryptoMonnaieService;
+    private final CryptoInfoService cryptoInfoService;
+    private final AlerteService alerteService;
 
-    @Autowired
-    private CryptoInfoService cryptoInfoService;
-    
-    @Autowired
-    private AlerteService alerteService;
+    public InfoCryptoController(CryptoMonnaieService cryptoMonnaieService, CryptoInfoService cryptoInfoService, AlerteService alerteService) {
+        this.cryptoMonnaieService = cryptoMonnaieService;
+        this.cryptoInfoService = cryptoInfoService;
+        this.alerteService = alerteService;
+    }
 
     /**
      * Ajoute ou met à jour les informations d'une crypto

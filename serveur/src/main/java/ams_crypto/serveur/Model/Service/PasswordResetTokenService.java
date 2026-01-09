@@ -2,7 +2,6 @@ package ams_crypto.serveur.Model.Service;
 
 import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,17 +15,20 @@ import jakarta.mail.MessagingException;
 @Service
 public class PasswordResetTokenService {
     
-    @Autowired
-    private PasswordResetTokenRepository tokenRepository;
+    private final PasswordResetTokenRepository tokenRepository;
+    private final UtilisateurRepository utilisateurRepository;
+    private final EmailService emailService;
+    private final PasswordEncoder passwordEncoder;
     
-    @Autowired
-    private UtilisateurRepository utilisateurRepository;
-    
-    @Autowired
-    private EmailService emailService;
-    
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    public PasswordResetTokenService(PasswordResetTokenRepository tokenRepository,
+                                     UtilisateurRepository utilisateurRepository,
+                                     EmailService emailService,
+                                     PasswordEncoder passwordEncoder) {
+        this.tokenRepository = tokenRepository;
+        this.utilisateurRepository = utilisateurRepository;
+        this.emailService = emailService;
+        this.passwordEncoder = passwordEncoder;
+    }
     
     /**
      * Initie une demande de réinitialisation de mot de passe

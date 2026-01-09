@@ -3,7 +3,6 @@ package ams_crypto.serveur.Model.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import ams_crypto.serveur.Model.DTO.ActifByPortefeuille;
@@ -14,11 +13,13 @@ import ams_crypto.serveur.Model.Repository.TransactionRepository;
 @Service
 public class ActifService {
     
-    @Autowired
-    private ActifRepository actifRepository;
-    
-    @Autowired
-    private TransactionRepository transactionRepository;
+    private final ActifRepository actifRepository;
+    private final TransactionRepository transactionRepository;
+
+    public ActifService(ActifRepository actifRepository, TransactionRepository transactionRepository) {
+        this.actifRepository = actifRepository;
+        this.transactionRepository = transactionRepository;
+    }
 
     /**
      * Retourne un actif spécifique par portefeuille et crypto

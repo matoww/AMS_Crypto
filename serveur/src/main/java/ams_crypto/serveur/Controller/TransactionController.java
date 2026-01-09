@@ -1,6 +1,5 @@
 package ams_crypto.serveur.Controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -18,14 +17,15 @@ import ams_crypto.serveur.Model.Service.TransactionService;
 @RestController
 public class TransactionController {
 
-    @Autowired
-    private TransactionService transactionService;
+    private final TransactionService transactionService;
+    private final PortefeuilleService portefeuilleService;
+    private final CryptoMonnaieService cryptoMonnaieService;
 
-    @Autowired
-    private PortefeuilleService portefeuilleService;
-
-    @Autowired
-    private CryptoMonnaieService cryptoMonnaieService;
+    public TransactionController(TransactionService transactionService, PortefeuilleService portefeuilleService, CryptoMonnaieService cryptoMonnaieService) {
+        this.transactionService = transactionService;
+        this.portefeuilleService = portefeuilleService;
+        this.cryptoMonnaieService = cryptoMonnaieService;
+    }
 
     /**
      * Crée une nouvelle transaction (achat/vente)

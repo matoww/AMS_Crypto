@@ -24,7 +24,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class PasswordResetTokenServiceTest {
+class PasswordResetTokenServiceTest {
 
     @Mock private PasswordResetTokenRepository tokenRepository;
     @Mock private UtilisateurRepository utilisateurRepository;

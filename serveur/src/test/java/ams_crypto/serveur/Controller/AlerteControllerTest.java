@@ -26,7 +26,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(AlerteController.class)
-public class AlerteControllerTest {
+class AlerteControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
@@ -75,7 +75,7 @@ public class AlerteControllerTest {
         body.put("typeMetrique", "PRIX");
         body.put("seuilValeur", 60000.0);
 
-        when(alerteService.createAlerte(eq(testUserId), anyString(), anyString(), anyString(), anyDouble(), any(), anyString()))
+        when(alerteService.createAlerte(testUserId, anyString(), anyString(), anyString(), anyDouble(), any(), anyString()))
                 .thenReturn(sampleAlerte);
 
         mockMvc.perform(post("/alertes/create")

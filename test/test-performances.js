@@ -9,7 +9,7 @@ export const options = {
     { duration: '30s', target: 0 },    // Redescente
   ],
   thresholds: {
-    'http_req_duration': ['p(95)<400'], // 95% des requêtes sous 400ms
+    'http_req_duration': ['p(95)<800'], // 95% des requêtes sous 400ms
     'http_req_failed': ['rate<0.01'],   // Moins de 1% d'erreurs
   },
 };

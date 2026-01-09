@@ -2,6 +2,7 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 
 export const options = {
+  insecureSkipTLSVerify: true,
   stages: [
     { duration: '30s', target: 50 },  // Montée à 50 utilisateurs simultanés
     { duration: '1m', target: 100 },  // Pic de charge à 100 utilisateurs
@@ -14,7 +15,7 @@ export const options = {
 };
 
 // Configuration de l'URL de base (NodePort Kubernetes exposé sur l'hôte)
-const BASE_URL = 'http://host.docker.internal:32080';
+const BASE_URL = 'https://host.docker.internal:32080';
 
 export default function () {
   // --- 1. TEST DE CONNEXION (Point d'accès critique) ---

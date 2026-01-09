@@ -73,5 +73,18 @@ pipeline {
                 }
             }
         }
+
+        stage('Dynamic Security Test (ZAP) - Frontend') {
+            steps {
+                script {
+                    sh 'docker run --rm -u root -v $(pwd):/zap/wrk:rw -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t https://host.docker.internal:30080 -r report.html || true'
+                }
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'report.html', fingerprint: true
+                }
+            }
+        }
     }
 }

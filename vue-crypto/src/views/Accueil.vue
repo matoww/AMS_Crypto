@@ -187,7 +187,7 @@ export default {
 
     async getCryptoName() {
       try{
-        const response = await apiFetch('https://localhost:32080/getCryptoNameLimit?limit=9', {
+        const response = await fetch('https://localhost:32080/getCryptoNameLimit?limit=9', {
           method: 'GET'
         });
         
@@ -210,7 +210,7 @@ export default {
       const params = new URLSearchParams();
       namesList.forEach(name => params.append('names', name));
       try{
-        const response = await apiFetch('https://localhost:32080/getInfoCryptoList?' + params.toString(), {
+        const response = await fetch('https://localhost:32080/getInfoCryptoList?' + params.toString(), {
           method: 'GET'
         });
         

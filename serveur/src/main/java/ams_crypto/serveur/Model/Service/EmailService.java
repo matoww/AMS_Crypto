@@ -13,7 +13,7 @@ public class EmailService {
     
     private final JavaMailSender mailSender;
     
-    @Value("${app.frontend.url:#{'http://localhost:30080'}}")
+    @Value("#{'${app.frontend.url:http://localhost:30080}'}")
     private String frontendUrl;
     
     @Value("${spring.mail.username:#{'noreply@cryptovault.com'}}")    

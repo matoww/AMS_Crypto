@@ -96,7 +96,7 @@ public class AuthenticationController {
         // 1. On récupère et vérifie le token (Logique métier)
         // On obtient ici directement l'entité RefreshToken (ou une exception)
         RefreshToken refreshToken = refreshTokenService.findByToken(token.getRefreshToken())
-                .map(tokenEntity -> refreshTokenService.verifyExpiration(tokenEntity))
+                .map(refreshTokenService::verifyExpiration)
                 .orElseThrow(() -> new RuntimeException("Refresh token non valide ou expiré"));
 
         String accessToken = jwtService.generateToken(refreshToken.getUtilisateur());

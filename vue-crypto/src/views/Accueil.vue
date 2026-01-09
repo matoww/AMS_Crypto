@@ -136,7 +136,6 @@
 </template>
 
 <script>
-import apiFetch from '@/WrapperAppelApi';
 
 export default {
   name: 'AccueilView',

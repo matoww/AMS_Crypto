@@ -69,13 +69,26 @@ pipeline {
             }
         }
 
-        stage('Build JAR') {
+        stage('Build JAR & Docs') {
             steps {
                 dir('serveur') {
                     withMaven(maven: 'M3') {
-                        // Génération du JAR Spring Boot
-                        sh 'mvn clean package -DskipTests'
+                        // On génère le JAR ET la Javadoc
+                        sh 'mvn clean package javadoc:javadoc -DskipTests'
                     }
+                }
+            }
+        }
+
+        stage('Archive Documentation') {
+            steps {
+                dir('serveur') {
+                    // Archive la Javadoc pour consultation dans Jenkins
+                    archiveArtifacts artifacts: 'target/docs/javadoc/**', allowEmptyArchive: true
+                    
+                    // Si vous voulez aussi extraire le fichier swagger JSON en statique 
+                    // (Optionnel : nécessite souvent que l'app tourne ou un plugin spécifique)
+                    echo "Javadoc générée dans target/docs/javadoc"
                 }
             }
         }

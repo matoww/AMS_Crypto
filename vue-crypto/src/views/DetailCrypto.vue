@@ -430,7 +430,7 @@ export default {
             this.selectedCrypto = this.cryptoList[0];
             await this.checkFavori();
             this.$forceUpdate();
-            await this.loadCryptoData();
+            await this.changeTimeWindow(this.timeRange);
           }
         }
       } catch (error) {

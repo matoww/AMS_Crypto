@@ -77,11 +77,23 @@ pipeline {
         stage('Dynamic Security Test (ZAP) - Frontend') {
             steps {
                 script {
-                    sh 'docker run --rm -u root -v $(pwd):/zap/wrk:rw -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://host.docker.internal:30080 -r report.html || true'
+                    // Changement ici : on précise /zap/wrk/report.html
+                    sh '''
+                        docker run --rm -u root \
+                        -v $(pwd):/zap/wrk:rw \
+                        -t ghcr.io/zaproxy/zaproxy:stable \
+                        zap-baseline.py -t http://host.docker.internal:30080 \
+                        -r /zap/wrk/report.html || true
+                    '''
+                    
+                    // Petit fix de sécurité pour Jenkins : s'assurer que Jenkins possède le fichier
+                    // (Docker en 'u root' crée des fichiers appartenant à root)
+                    sh 'sudo chown $USER:$USER report.html || true'
                 }
             }
             post {
                 always {
+                    // Maintenant le fichier est à la racine du workspace Jenkins
                     archiveArtifacts artifacts: 'report.html', fingerprint: true
                 }
             }

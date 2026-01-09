@@ -121,7 +121,7 @@ pipeline {
                         sh "kubectl rollout status deployment/serveur-api-crypto-deployment --timeout=90s"
                     }
                 }
-                sh "cat tests/performance-test.js | docker run --rm -i grafana/k6 run -"
+                sh "cat test/performance-test.js | docker run --rm -i grafana/k6 run -"
             }
         }
 

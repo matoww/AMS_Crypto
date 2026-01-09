@@ -75,11 +75,10 @@ pipeline {
                     withMaven(maven: 'M3') {
                         sh 'mvn clean package javadoc:javadoc'
                     }
-
-                    archiveArtifacts artifacts: 'target/docs/**', allowEmptyArchive: true
-                    
-                    javadoc javadocDir: 'serveur/target/docs/javadoc', keepAll: true
                 }
+                archiveArtifacts artifacts: 'target/docs/**', allowEmptyArchive: true
+
+                javadoc javadocDir: 'serveur/target/docs/javadoc', keepAll: true
             }
         }
 

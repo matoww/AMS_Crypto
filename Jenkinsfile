@@ -115,15 +115,13 @@ pipeline {
         
         stage('Performance & Scalability (k6)') {
             steps {
-                script {
-                    echo "Waiting for pods to be ready..."
-                    sh "kubectl rollout status deployment/serveur-api-crypto-deployment --timeout=90s"
-                    sh """
-                    docker run --rm -i \
-                        -v ${WORKSPACE}/tests:/tests \
-                        grafana/k6 run /tests/performance-test.js
-                    """
+                withKubeConfig([credentialsId: 'kubeconfig']) {
+                    script {
+                        echo "Waiting for pods to be ready..."
+                        sh "kubectl rollout status deployment/serveur-api-crypto-deployment --timeout=90s"
+                    }
                 }
+                sh "cat tests/performance-test.js | docker run --rm -i grafana/k6 run -"
             }
         }
 

@@ -75,7 +75,7 @@ class AlerteControllerTest {
         body.put("typeMetrique", "PRIX");
         body.put("seuilValeur", 60000.0);
 
-        when(alerteService.createAlerte(testUserId, anyString(), anyString(), anyString(), anyDouble(), any(), anyString()))
+        when(alerteService.createAlerte(eq(testUserId), anyString(), anyString(), anyString(), anyDouble(), any(), anyString()))
                 .thenReturn(sampleAlerte);
 
         mockMvc.perform(post("/alertes/create")
@@ -100,7 +100,7 @@ class AlerteControllerTest {
     @Test
     @DisplayName("POST /alertes/toggle/{id} - Activer/Désactiver une alerte")
     void testToggleAlerte_Success() throws Exception {
-        when(alerteService.toggleAlerte(eq(testUserId), eq(100L))).thenReturn(sampleAlerte);
+        when(alerteService.toggleAlerte(testUserId, 100L)).thenReturn(sampleAlerte);
 
         mockMvc.perform(post("/alertes/toggle/100")
                         .with(authentication(mockAuth()))

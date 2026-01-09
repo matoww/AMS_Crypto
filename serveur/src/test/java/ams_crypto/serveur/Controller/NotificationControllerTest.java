@@ -89,7 +89,7 @@ class NotificationControllerTest {
     @DisplayName("POST /notifications/read/{id} - Marquer comme lue")
     void testMarkAsRead_Success() throws Exception {
         sampleNotification.setLue(true);
-        when(notificationService.markAsRead(testUserId, eq(500L))).thenReturn(sampleNotification);
+        when(notificationService.markAsRead(testUserId, 500L)).thenReturn(sampleNotification);
 
         mockMvc.perform(post("/notifications/read/500")
                         .with(authentication(mockAuth()))

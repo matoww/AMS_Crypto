@@ -17,7 +17,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
@@ -63,7 +62,7 @@ class FavoriControllerTest {
         Map<String, String> body = new HashMap<>();
         body.put("cryptoName", "Bitcoin");
         
-        when(favoriService.addFavori(testUserId, eq("Bitcoin"))).thenReturn(new Favori());
+        when(favoriService.addFavori(testUserId, "Bitcoin")).thenReturn(new Favori());
 
         mockMvc.perform(post("/favoris/add")
                         .with(authentication(mockAuth()))
@@ -94,7 +93,7 @@ class FavoriControllerTest {
         Map<String, String> body = new HashMap<>();
         body.put("cryptoName", "Bitcoin");
         
-        when(favoriService.toggleFavori(testUserId, eq("Bitcoin"))).thenReturn(true);
+        when(favoriService.toggleFavori(testUserId, "Bitcoin")).thenReturn(true);
 
         mockMvc.perform(post("/favoris/toggle")
                         .with(authentication(mockAuth()))

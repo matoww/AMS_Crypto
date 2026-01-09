@@ -21,7 +21,7 @@ export default function () {
   // --- 1. TEST DE CONNEXION (Point d'accès critique) ---
   const loginPayload = JSON.stringify({
     email: 'a@gmail.com',
-    motDePasse: 'a'
+    motDePasse: '123'
   });
   
   const loginRes = http.post(`${BASE_URL}/auth/login`, loginPayload, {

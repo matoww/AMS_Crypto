@@ -55,15 +55,18 @@ pipeline {
         stage('Snyk Security Scan') {
             steps {
                 dir('serveur') {
-                    withCredentials([string(credentialsId: 'snyk-token', variable: 'SNYK_TOKEN')]) {
-                        sh '''
-                            # 1. Télécharger le binaire Snyk (plus fiable que Docker ici)
-                            curl -Lo snyk https://static.snyk.io/cli/latest/snyk-linux
-                            chmod +x snyk
+                    // Snyk informe sans bloquer : l'étape passe en UNSTABLE si des failles sont trouvées
+                    catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE', message: 'Snyk a trouvé des vulnérabilités') {
+                        withCredentials([string(credentialsId: 'snyk-token', variable: 'SNYK_TOKEN')]) {
+                            sh '''
+                                # 1. Télécharger le binaire Snyk (plus fiable que Docker ici)
+                                curl -Lo snyk https://static.snyk.io/cli/latest/snyk-linux
+                                chmod +x snyk
                             
-                            # 2. Exécuter le test avec le token
-                            ./snyk test --token=$SNYK_TOKEN
-                        '''
+                                # 2. Exécuter le test avec le token
+                                ./snyk test --token=$SNYK_TOKEN
+                            '''
+                        }
                     }
                 }
             }

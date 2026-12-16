@@ -18,6 +18,12 @@ spec:
       - name: serveur-api-crypto-container
         image: matow648/serveur-api-crypto:IMAGE_TAG
         imagePullPolicy: Always
+        # Le pod ne reçoit du trafic qu'une fois Spring démarré (sinon coupure à chaque déploiement)
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          periodSeconds: 3
+          failureThreshold: 3
         env:
         - name: DB_HOST
           value: "Crypto-db"
